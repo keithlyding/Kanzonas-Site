@@ -64,10 +64,10 @@
       </div>
 
       <h2 id="windows">The Windows warning</h2>
-      <p>The apps aren't code-signed yet, so Windows doesn't recognize them, and every new version counts as new to it. That's why you may see a warning. It doesn't mean anything is wrong:</p>
+      <p>The Windows downloads of all three apps are code-signed (from KanzonasPDF 1.17.16, KanzonasCAD 0.31.17 and KanzonasSVG 1.5.8): Windows shows <strong>Keith Lyding</strong> as the publisher. Windows SmartScreen builds trust in a new signature over time, so for a while you may still see a warning. It doesn't mean anything is wrong:</p>
       <ol>
         <li>If your browser asks whether to keep the file, choose <strong>Keep</strong>.</li>
-        <li>If Windows says <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>If Windows says <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>: the publisher should be <strong>Keith Lyding</strong>. Then click <strong>Run anyway</strong>.</li>
       </ol>
       <p>Only do this with files from these pages or the apps' GitHub releases pages. Every download is built by GitHub's own servers from the public source code, after the automated tests pass. See <a href="#check">Checking a download</a> to confirm yours is the real one.</p>
 
@@ -118,6 +118,7 @@
         <li><strong>Linux</strong> (terminal): <code>sha256sum</code> followed by the file name</li>
       </ul>
       <p>If the numbers match, you have exactly the file GitHub's servers built.</p>
+      <p>On Windows you can also check the signature: right-click the downloaded file &gt; <strong>Properties</strong> &gt; <strong>Digital Signatures</strong>. It should list <strong>Keith Lyding</strong>, and <strong>Details</strong> should say the signature is OK.</p>
 
       <h2 id="contact">Still stuck?</h2>
       <p>Write to <a href="mailto:support@kanzonas.com">support@kanzonas.com</a>, or report a problem on GitHub: <a href="https://github.com/keithlyding/KanzonasPDF/issues">KanzonasPDF</a> &middot; <a href="https://github.com/keithlyding/KanzonasCAD/issues">KanzonasCAD</a> &middot; <a href="https://github.com/keithlyding/KanzonasSVG/issues">KanzonasSVG</a>. Reports on GitHub are public, so please don't attach confidential files. The apps are actively maintained: bug reports are usually answered the same day, and fixes often ship within hours. Each app also has a full user manual: press <strong>F1</strong>.</p>

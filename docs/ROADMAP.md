@@ -56,7 +56,13 @@ sessions: see AGENTS.md.)
   sites (`/download/windows` ...) so Cloudflare counts download clicks anonymously (true
   conversion rate, no tracking); Spanish and Italian KanzonasPDF pages (`pdf.kanzonas.com/es/`,
   `/it/`); a shot-by-shot script for a first YouTube demo (KanzonasPDF takeoff on a floor plan).
-- **Code signing:** SignPath application resent 19 Nov 2026 (see the code signing item below);
+- Done (2 Dec 2026): **code signing.** Microsoft Artifact Signing (identity validation as an
+  individual, Basic plan) signs the Windows downloads of all three apps from KanzonasSVG 1.5.8,
+  KanzonasPDF 1.17.16 and KanzonasCAD 0.31.17 (checked: signed by "Keith Lyding" through
+  Microsoft's ID Verified certificates, timestamped). The download notes on the PDF, CAD and
+  SVG pages and Help's Windows section say so, and that SmartScreen may still warn while the
+  signature is new. The Mac app is still not signed by Apple.
+- **Code signing (history):** SignPath application resent 19 Nov 2026 (see the code signing item below);
   the reviewer looks for stars, forks, contributors, outside articles and independent
   discussions. Also started Microsoft Artifact Signing on 21 Nov 2026 (identity validation in
   progress); when a certificate is ready, the apps' own sessions add signing to their builds, and
