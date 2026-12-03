@@ -100,11 +100,11 @@
               <tr><th scope="row">Price</th><td class="us">Free to use, including at work; source code public (PolyForm Shield)</td><td>Included with an AutoCAD subscription; not sold on its own</td></tr>
               <tr><th scope="row">Runs on</th><td class="us">Windows, Linux</td><td>Windows</td></tr>
               <tr><th scope="row">Works like AutoCAD (command line, snaps, grips)</th><td class="us">Yes</td><td>Yes (built on AutoCAD)</td></tr>
-              <tr><th scope="row">JIC/NFPA symbols</th><td class="us">Yes</td><td>Yes (JIC library)</td></tr>
+              <tr><th scope="row">JIC/NFPA symbols</th><td class="us">Yes; IEC 60617 symbols too, as a project option</td><td>Yes (JIC library)</td></tr>
               <tr><th scope="row">Wire numbers that number themselves</th><td class="us">Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Cross-references that update themselves</th><td class="us">Yes (contacts linked to their coil)</td><td>Yes</td></tr>
-              <tr><th scope="row">AutoCAD files</th><td class="us">DXF in and out, DWG in</td><td>DWG (its own format)</td></tr>
-              <tr><th scope="row">Reports</th><td class="us">Bill of materials, wire list, terminal strip list and cable pull lists, on report sheets or in Excel</td><td>Yes</td></tr>
+              <tr><th scope="row">Cross-references that update themselves</th><td class="us">Yes (contacts linked to their coil; by zone or ladder rung)</td><td>Yes</td></tr>
+              <tr><th scope="row">AutoCAD files</th><td class="us">DXF in and out (blocks and attributes kept), DWG in</td><td>DWG (its own format)</td></tr>
+              <tr><th scope="row">Reports</th><td class="us">Bill of materials, wire list, terminal strip list and plan, device wiring list, panel materials, cable pull lists; on report sheets, or CSV, Excel and PDF</td><td>Yes</td></tr>
               <tr><th scope="row">Runs offline, no account</th><td class="us">Yes</td><td>Autodesk account; online every 30 days</td></tr>
             </tbody>
           </table>
@@ -124,7 +124,8 @@
         <h2>Where KanzonasCAD is different</h2>
         <p class="section-lead">Honestly, so you know before you switch:</p>
         <ul class="facts">
-          <li>US practice only: JIC/NFPA symbols, US device tags, drawings in inches on ANSI sheets. No IEC symbol library.</li>
+          <li>US practice first: JIC/NFPA symbols, US device tags, drawings in inches on ANSI sheets. IEC 60617 symbols are a project option.</li>
+          <li>Device tags and wire numbers come from the page, not yet from the ladder rung (CR603, 603-1): rung numbers are used for cross-references.</li>
           <li>Reads DWG but saves DXF and PDF, not DWG.</li>
           <li>Not there yet: check-out and check-in of sheets for teams, shared libraries beyond a second library folder, and macOS. They're <a href="https://github.com/keithlyding/KanzonasCAD/blob/main/docs/ROADMAP.md">next on the roadmap</a>.</li>
           <li>A young project (version 0.x): try it on a real job alongside your current tools first, and <a href="https://github.com/keithlyding/KanzonasCAD/issues">tell us</a> what's missing.</li>

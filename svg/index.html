@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KanzonasSVG: free image to SVG converter (PNG, JPG to vector)</title>
-  <meta name="description" content="Free, open-source image to SVG converter for Windows and Linux: turn PNG and JPG logos, drawings and scans into clean vector SVGs. Offline, nothing uploaded.">
+  <meta name="description" content="Free, open-source image to SVG converter for Windows and Linux: turn PNG and JPG logos, drawings and scans into clean SVG, PDF, EPS or DXF, for printers, cutting machines and lasers. Offline, nothing uploaded.">
   <link rel="canonical" href="https://svg.kanzonas.com/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KanzonasSVG">
   <meta property="og:title" content="KanzonasSVG: free image to SVG converter (PNG, JPG to vector)">
-  <meta property="og:description" content="Free, open-source image to SVG converter for Windows and Linux: turn PNG and JPG logos, drawings and scans into clean vector SVGs. Offline, nothing uploaded.">
+  <meta property="og:description" content="Free, open-source image to SVG converter for Windows and Linux: turn PNG and JPG logos, drawings and scans into clean SVG, PDF, EPS or DXF, for printers, cutting machines and lasers. Offline, nothing uploaded.">
   <meta property="og:url" content="https://svg.kanzonas.com/">
   <meta property="og:image" content="https://svg.kanzonas.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
     "url": "https://svg.kanzonas.com/",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Windows, Linux",
-    "description": "Converts pictures (PNG, JPG and more: logos, drawings, scans) into vector SVG files.",
+    "description": "Converts pictures (PNG, JPG and more: logos, drawings, scans) into vector SVG, PDF, EPS and DXF files, in English or Spanish.",
     "downloadUrl": "https://github.com/keithlyding/KanzonasSVG/releases/latest",
     "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
     "isAccessibleForFree": true,
@@ -73,7 +73,7 @@
       <div class="wrap">
         <img class="logo" src="kanzonassvg-logo.png" alt="KanzonasSVG: convert images to SVG" width="936" height="325">
         <h1>Turn pictures into SVG files</h1>
-        <p class="lead">Logos, drawings and scans (PNG, JPG and more) traced into clean vector SVGs you can edit in Inkscape, Illustrator or any vector editor. Open a picture and KanzonasSVG picks the settings that suit it. Open source, no account, nothing uploaded.</p>
+        <p class="lead">Logos, drawings and scans (PNG, JPG and more) traced into clean vector SVGs you can edit in Inkscape, Illustrator or any vector editor, or saved as PDF, EPS or DXF for printers, cutting machines and lasers. Open a picture and KanzonasSVG picks the settings that suit it. Open source, no account, nothing uploaded, in English or Spanish.</p>
         <div class="actions">
           <a class="btn" data-primary data-repo="keithlyding/KanzonasSVG" data-asset="-setup\.exe$" href="https://github.com/keithlyding/KanzonasSVG/releases/latest">Download for Windows</a>
           <p class="btn-note" data-version-for="keithlyding/KanzonasSVG">Newest version from GitHub releases</p>
@@ -123,19 +123,23 @@
           </div>
           <div class="feature">
             <h3>Only what you want</h3>
-            <p>Crop to trace just part of a picture, such as the drawing in a screenshot without the toolbars. Make the background see-through, keeping its color inside shapes, or remove it everywhere.</p>
+            <p>Click a color to change it, merge several shades into one, or leave it out. Erase a watermark or a smudge before tracing, and crop to trace just part of a picture. Make the background see-through, keeping its color inside shapes, or remove it everywhere. Undo takes any step back.</p>
           </div>
           <div class="feature">
             <h3>Modes for every kind of picture</h3>
-            <p>Colors (best for logos), grays, brightness steps, black and white for scans of line drawings, edges, and centerline tracing: lines along the middle of strokes.</p>
+            <p>Colors (best for logos), grays, brightness steps, black and white for scans of line drawings, edges, and centerline tracing: single lines along the middle of strokes, each as wide as its line, which save as open polylines in a DXF for CAD.</p>
           </div>
           <div class="feature">
             <h3>Fast, even on big pictures</h3>
-            <p>Uses all your computer's cores: a 12-megapixel photo is traced in about a second, with a quick preview first. The window never freezes.</p>
+            <p>Uses all your computer's cores: a 12-megapixel picture with 8 colors is traced in under 2 seconds, with a quick preview first. The window never freezes.</p>
           </div>
           <div class="feature">
             <h3>Save, copy or batch</h3>
-            <p>Save the SVG, or copy it and paste it straight into Inkscape. Put it in a PDF with <a href="https://pdf.kanzonas.com/">KanzonasPDF</a>, where it stays sharp lines. A command line converts one picture or a whole folder at once.</p>
+            <p>Save as SVG, PDF, EPS or DXF, at a width in inches or millimeters, or copy the SVG and paste it straight into Inkscape. Convert many pictures at once in the window, or with the command line.</p>
+          </div>
+          <div class="feature">
+            <h3>Ready for Cricut, Silhouette and lasers</h3>
+            <p>Each color is its own group (a layer in Inkscape and in the DXF). Snap shapes makes nearly straight edges straight, corners square and round shapes true circles, and the node count shows how much a blade or laser has to turn.</p>
           </div>
         </div>
       </div>
@@ -168,7 +172,9 @@
               <tr><th scope="row">Edges between colors</th><td class="us">Sharp</td><td>In-between shades as extra outlines</td></tr>
               <tr><th scope="row">Thin lines (plans, drawings, screenshots)</th><td class="us">Kept, in their colors</td><td>Thickened and faded by smoothing</td></tr>
               <tr><th scope="row">Trace part of a picture</th><td class="us">Crop</td><td>No</td></tr>
-              <tr><th scope="row">Many files at once</th><td class="us">Command line</td><td>No</td></tr>
+              <tr><th scope="row">Many files at once</th><td class="us">Convert many pictures in the window, and the command line</td><td>No</td></tr>
+              <tr><th scope="row">Snapping to straight lines, right angles, circles</th><td class="us">Snap shapes</td><td>No</td></tr>
+              <tr><th scope="row">Saving as</th><td class="us">SVG, PDF, EPS, DXF, at a width in inches or mm, one group per color</td><td>SVG, PDF, EPS, DXF and more (it's a vector editor)</td></tr>
               <tr><th scope="row">Edit the SVG afterwards</th><td class="us">No: open it in Inkscape or another editor</td><td>Yes: it's a vector editor</td></tr>
               <tr><th scope="row">Pixel art (Depixelize), selecting the foreground (SIOX)</th><td class="us">No</td><td>Yes</td></tr>
               <tr><th scope="row">Systems</th><td class="us">Windows, Linux</td><td>Windows, macOS, Linux</td></tr>
@@ -210,7 +216,8 @@
           <li>Free and open source (GPL-2.0 or later)</li>
           <li>Windows, and Linux (64-bit PCs; Ubuntu 22.04, Debian 12, Fedora 36 or newer)</li>
           <li>Nothing is uploaded: it only goes online to check for a newer version (you can turn that off)</li>
-          <li>Opens PNG, JPEG, BMP, GIF, WebP and TIFF pictures, or a picture you copied</li>
+          <li>Opens PNG, JPEG, BMP, GIF, WebP, TIFF and ICO pictures, or a picture you copied</li>
+          <li>In English or Spanish (View &gt; Language)</li>
           <li>Installs without administrator rights, and adds itself to "Open with" for pictures</li>
           <li>Updates itself: Update now downloads the new version, checks it and installs it, settings kept</li>
         </ul>

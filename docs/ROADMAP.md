@@ -56,6 +56,14 @@ sessions: see AGENTS.md.)
   sites (`/download/windows` ...) so Cloudflare counts download clicks anonymously (true
   conversion rate, no tracking); Spanish and Italian KanzonasPDF pages (`pdf.kanzonas.com/es/`,
   `/it/`); a shot-by-shot script for a first YouTube demo (KanzonasPDF takeoff on a floor plan).
+- Done (3 Dec 2026): **full refresh before the owner's LinkedIn and Facebook posts**, every page
+  checked against the apps' READMEs, release notes and manuals: KanzonasPDF 1.17.16 (Find similar,
+  cut-outs, wall area, drops, slope, quantities and waste, the Excel takeoff, the Drawing tab;
+  Update now on Windows; the takeoff page's "doesn't find symbols" line replaced), KanzonasCAD
+  0.31 (IEC 60617 as a project option, ladders and rung cross-references, reusable circuits and
+  UDTs, more reports, Allen-Bradley parts, block import, table of contents; rung-based tags noted as
+  not yet) and KanzonasSVG 1.5.8 (PDF, EPS and DXF, Convert many pictures, Snap shapes, color
+  editing, Erase, Spanish, centerline for CAD). Privacy page dated 3 Dec 2026.
 - Done (2 Dec 2026): **code signing.** Microsoft Artifact Signing (identity validation as an
   individual, Basic plan) signs the Windows downloads of all three apps from KanzonasSVG 1.5.8,
   KanzonasPDF 1.17.16 and KanzonasCAD 0.31.17 (checked: signed by "Keith Lyding" through
