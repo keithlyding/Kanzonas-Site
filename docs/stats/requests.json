@@ -1,17 +1,17 @@
 {
- "taken": "2026-12-02T17:48:42+00:00",
+ "taken": "2026-12-03T15:04:23+00:00",
  "apps": {
   "KanzonasPDF": [
    {
     "number": 150,
     "kind": "issue",
     "title": "Dropdown for open file tabs",
-    "state": "open",
+    "state": "closed",
     "author": "cloydcc-dev",
     "created": "2026-12-02T10:50:45Z",
-    "updated": "2026-12-02T10:50:45Z",
-    "closed": null,
-    "comments": 0,
+    "updated": "2026-12-02T20:23:48Z",
+    "closed": "2026-12-02T20:23:48Z",
+    "comments": 2,
     "labels": [
      "enhancement"
     ],
