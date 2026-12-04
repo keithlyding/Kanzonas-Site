@@ -1,7 +1,7 @@
 {
  "apps": {
   "KanzonasCAD": {
-   "open_issues": 0,
+   "open_issues": 1,
    "releases": {
     "v0.10": {
      "files": {
@@ -1293,13 +1293,33 @@
     },
     "v0.32": {
      "files": {
-      "KanzonasCAD-v0.32-linux.tar.gz": 0,
-      "KanzonasCAD-v0.32-portable.zip": 0,
-      "KanzonasCAD-v0.32-setup.exe": 0,
-      "KanzonasCAD-v0.32-windows.zip": 0,
-      "KanzonasCAD-x86_64.AppImage": 0
+      "KanzonasCAD-v0.32-linux.tar.gz": 1,
+      "KanzonasCAD-v0.32-portable.zip": 1,
+      "KanzonasCAD-v0.32-setup.exe": 2,
+      "KanzonasCAD-v0.32-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
      },
      "published": "2026-12-03T21:42:19Z"
+    },
+    "v0.32.1": {
+     "files": {
+      "KanzonasCAD-v0.32.1-linux.tar.gz": 1,
+      "KanzonasCAD-v0.32.1-portable.zip": 1,
+      "KanzonasCAD-v0.32.1-setup.exe": 2,
+      "KanzonasCAD-v0.32.1-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-03T22:48:30Z"
+    },
+    "v0.32.2": {
+     "files": {
+      "KanzonasCAD-v0.32.2-linux.tar.gz": 1,
+      "KanzonasCAD-v0.32.2-portable.zip": 2,
+      "KanzonasCAD-v0.32.2-setup.exe": 4,
+      "KanzonasCAD-v0.32.2-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 4
+     },
+     "published": "2026-12-04T01:23:06Z"
     },
     "v0.4": {
      "files": {
@@ -1653,7 +1673,7 @@
      "files": {
       "KanzonasPDF-macos-arm64.dmg": 3,
       "KanzonasPDF-portable.zip": 14,
-      "KanzonasPDF-v1.10.1-setup.exe": 73,
+      "KanzonasPDF-v1.10.1-setup.exe": 74,
       "KanzonasPDF-windows.zip": 5,
       "KanzonasPDF-x86_64.AppImage": 7
      },
@@ -2181,11 +2201,11 @@
     },
     "v1.17.23": {
      "files": {
-      "KanzonasPDF-macos-arm64.dmg": 1,
-      "KanzonasPDF-portable.zip": 7,
-      "KanzonasPDF-v1.17.23-setup.exe": 16,
+      "KanzonasPDF-macos-arm64.dmg": 2,
+      "KanzonasPDF-portable.zip": 10,
+      "KanzonasPDF-v1.17.23-setup.exe": 32,
       "KanzonasPDF-windows.zip": 1,
-      "KanzonasPDF-x86_64.AppImage": 3
+      "KanzonasPDF-x86_64.AppImage": 5
      },
      "published": "2026-12-03T15:57:58Z"
     },
@@ -2616,7 +2636,7 @@
      "files": {
       "KanzonasSVG-v1.5.8-setup.exe": 8,
       "KanzonasSVG-windows.zip": 3,
-      "KanzonasSVG-x86_64.AppImage": 1
+      "KanzonasSVG-x86_64.AppImage": 2
      },
      "published": "2026-12-02T23:00:45Z"
     }
@@ -2624,5 +2644,5 @@
    "stars": 2
   }
  },
- "taken": "2026-12-03T21:46:11+00:00"
+ "taken": "2026-12-04T11:14:07+00:00"
 }
