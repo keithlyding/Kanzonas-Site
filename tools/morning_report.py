@@ -214,8 +214,13 @@ def main():
         ws = week_start - datetime.timedelta(days=7 * (3 - i))
         ds = [ws + datetime.timedelta(days=k) for k in range(7) if ws + datetime.timedelta(days=k) <= day]
         weeks.append((ws, ds, {s: sum(days.get(d, {}).get(s, 0) for d in ds) for s in SITES}, any(sampled.get(d) for d in ds)))
-    w("WEEKS (Mon-Sun): " + "; ".join("%s%s %s%d%s" % ("week of ", ws.strftime("%d %b"), "~" if smp else "", sum(per.values()),
-                                                          " (%d days)" % len(ds) if len(ds) < 7 else "") for ws, ds, per, smp in weeks))
+    # Cloudflare keeps only a 1-in-10 sample of days older than about a week, and a sampled week can be
+    # 20% off (the week of 16 Nov read ~450 for an exact 375): only weeks counted exactly are shown.
+    exact = [(ws, ds, per) for ws, ds, per, smp in weeks if not smp]
+    w("WEEKS (Mon-Sun, exact only): " + ("; ".join("week of %s %d%s" % (ws.strftime("%d %b"), sum(per.values()),
+                                                          " (%d days)" % len(ds) if len(ds) < 7 else "") for ws, ds, per in exact)
+                                         or "none counted exactly yet")
+      + ". Older weeks are only kept exactly in the private data archive.")
     w("")
 
     # downloads and requests (public snapshots)
@@ -280,20 +285,6 @@ def main():
     ax.legend(handles=[Patch(color=c, label=s) for s, c in SITES.items()], loc="upper center", frameon=False, ncol=4,
               fontsize=10, bbox_to_anchor=(0.5, -0.2))
     files.append(save(fig, os.path.join(a.out, "1-visits-28-days.png"), "Hatched: estimates (Cloudflare keeps a 1-in-10 sample of days older than about a week)."))
-    # 2. weeks by site
-    fig, ax = plt.subplots(figsize=(10, 5.4), dpi=200)
-    bot = [0] * 4
-    for s, c in SITES.items():
-        vals = [per[s] for _ws, _ds, per, _smp in weeks]
-        ax.bar(range(4), vals, bottom=bot, width=0.6, color=c, edgecolor=SURF, linewidth=2)
-        bot = [b + v for b, v in zip(bot, vals)]
-    for i, (ws, ds, per, smp) in enumerate(weeks):
-        ax.text(i, bot[i] + max(bot) * 0.015, "%s%d" % ("~" if smp else "", bot[i]), ha="center", fontsize=10, color=INK2)
-    ax.set_xticks(range(4), ["%s\n%s" % (ws.strftime("week of %d %b"), "(%d days so far)" % len(ds) if len(ds) < 7 else "") for ws, ds, _p, _s in weeks])
-    ax.set_ylim(0, max(bot) * 1.15 or 1)
-    frame(ax, "Visits per week", "Monday to Sunday, US Eastern, all four sites")
-    ax.legend(handles=[Patch(color=c, label=s) for s, c in SITES.items()], loc="upper left", frameon=False, ncol=4, fontsize=10)
-    files.append(save(fig, os.path.join(a.out, "2-visits-per-week.png"), "~ : includes estimated days."))
     # 3. yesterday hour by hour
     fig, ax = plt.subplots(figsize=(10, 5), dpi=200)
     bot = [0] * 24

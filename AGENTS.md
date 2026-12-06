@@ -27,7 +27,7 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   owner's promise: no telemetry, ever).
 - **Daily traffic report:** `tools/morning_report.py OUT_DIR` (read only; needs matplotlib) prints
   yesterday's visitors in detail (US Eastern day: sites, pages, sources, countries, devices, hours,
-  the last 14 days and 4 weeks), the downloads from the nightly snapshots and the requests, and
+  the last 14 days and the weeks it can count exactly), the downloads from the nightly snapshots and the requests, and
   draws its graphs into OUT_DIR, never into this repo; a scheduled task runs it every morning and
   sends the owner the summary and graphs. (`tools/daily_traffic.py` is the short version.) **Nightly download snapshot:**
   `.github/workflows/download-snapshot.yml` runs `tools/download_snapshot.py` on GitHub every evening
