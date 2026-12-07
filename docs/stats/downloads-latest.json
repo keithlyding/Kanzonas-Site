@@ -1224,7 +1224,7 @@
     "v0.31.2": {
      "files": {
       "KanzonasCAD-v0.31.2-linux.tar.gz": 3,
-      "KanzonasCAD-v0.31.2-portable.zip": 3,
+      "KanzonasCAD-v0.31.2-portable.zip": 4,
       "KanzonasCAD-v0.31.2-setup.exe": 3,
       "KanzonasCAD-v0.31.2-windows.zip": 2,
       "KanzonasCAD-x86_64.AppImage": 2
@@ -1364,12 +1364,52 @@
     "v0.33.2": {
      "files": {
       "KanzonasCAD-v0.33.2-linux.tar.gz": 1,
-      "KanzonasCAD-v0.33.2-portable.zip": 1,
+      "KanzonasCAD-v0.33.2-portable.zip": 2,
       "KanzonasCAD-v0.33.2-setup.exe": 2,
       "KanzonasCAD-v0.33.2-windows.zip": 1,
       "KanzonasCAD-x86_64.AppImage": 1
      },
      "published": "2026-12-05T23:36:03Z"
+    },
+    "v0.33.3": {
+     "files": {
+      "KanzonasCAD-v0.33.3-linux.tar.gz": 2,
+      "KanzonasCAD-v0.33.3-portable.zip": 2,
+      "KanzonasCAD-v0.33.3-setup.exe": 4,
+      "KanzonasCAD-v0.33.3-windows.zip": 2,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-06T04:07:45Z"
+    },
+    "v0.34": {
+     "files": {
+      "KanzonasCAD-v0.34-linux.tar.gz": 1,
+      "KanzonasCAD-v0.34-portable.zip": 1,
+      "KanzonasCAD-v0.34-setup.exe": 1,
+      "KanzonasCAD-v0.34-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 2
+     },
+     "published": "2026-12-06T14:52:40Z"
+    },
+    "v0.34.1": {
+     "files": {
+      "KanzonasCAD-v0.34.1-linux.tar.gz": 1,
+      "KanzonasCAD-v0.34.1-portable.zip": 1,
+      "KanzonasCAD-v0.34.1-setup.exe": 2,
+      "KanzonasCAD-v0.34.1-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-06T21:31:49Z"
+    },
+    "v0.34.2": {
+     "files": {
+      "KanzonasCAD-v0.34.2-linux.tar.gz": 1,
+      "KanzonasCAD-v0.34.2-portable.zip": 1,
+      "KanzonasCAD-v0.34.2-setup.exe": 1,
+      "KanzonasCAD-v0.34.2-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-07T01:28:47Z"
     },
     "v0.4": {
      "files": {
@@ -1665,7 +1705,7 @@
       "KanzonasPDF-portable.zip": 8,
       "KanzonasPDF-v0.91.3-setup.exe": 5,
       "KanzonasPDF-windows.zip": 2,
-      "KanzonasPDFPortable_0.91.3_English.paf.exe": 33
+      "KanzonasPDFPortable_0.91.3_English.paf.exe": 34
      },
      "published": "2026-10-13T02:12:03Z"
     },
@@ -2261,21 +2301,31 @@
     },
     "v1.17.24": {
      "files": {
-      "KanzonasPDF-macos-arm64.dmg": 1,
-      "KanzonasPDF-portable.zip": 4,
-      "KanzonasPDF-v1.17.24-setup.exe": 11,
-      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-macos-arm64.dmg": 3,
+      "KanzonasPDF-portable.zip": 11,
+      "KanzonasPDF-v1.17.24-setup.exe": 35,
+      "KanzonasPDF-windows.zip": 3,
       "KanzonasPDF-x86_64.AppImage": 6
      },
      "published": "2026-12-05T16:51:19Z"
     },
+    "v1.17.25": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 2,
+      "KanzonasPDF-portable.zip": 2,
+      "KanzonasPDF-v1.17.25-setup.exe": 9,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 5
+     },
+     "published": "2026-12-06T16:34:26Z"
+    },
     "v1.17.3": {
      "files": {
-      "KanzonasPDF-macos-arm64.dmg": 7,
-      "KanzonasPDF-portable.zip": 6,
-      "KanzonasPDF-v1.17.3-setup.exe": 26,
-      "KanzonasPDF-windows.zip": 6,
-      "KanzonasPDF-x86_64.AppImage": 11
+      "KanzonasPDF-macos-arm64.dmg": 8,
+      "KanzonasPDF-portable.zip": 7,
+      "KanzonasPDF-v1.17.3-setup.exe": 27,
+      "KanzonasPDF-windows.zip": 7,
+      "KanzonasPDF-x86_64.AppImage": 12
      },
      "published": "2026-11-27T18:03:53Z"
     },
@@ -2438,7 +2488,7 @@
     "v1.7": {
      "files": {
       "KanzonasPDF-portable.zip": 2,
-      "KanzonasPDF-v1.7-setup.exe": 3,
+      "KanzonasPDF-v1.7-setup.exe": 4,
       "KanzonasPDF-windows.zip": 1,
       "KanzonasPDF-x86_64.AppImage": 3
      },
@@ -2694,8 +2744,8 @@
     },
     "v1.5.8": {
      "files": {
-      "KanzonasSVG-v1.5.8-setup.exe": 11,
-      "KanzonasSVG-windows.zip": 4,
+      "KanzonasSVG-v1.5.8-setup.exe": 14,
+      "KanzonasSVG-windows.zip": 5,
       "KanzonasSVG-x86_64.AppImage": 2
      },
      "published": "2026-12-02T23:00:45Z"
@@ -2704,5 +2754,5 @@
    "stars": 3
   }
  },
- "taken": "2026-12-06T03:27:58+00:00"
+ "taken": "2026-12-07T03:46:52+00:00"
 }
