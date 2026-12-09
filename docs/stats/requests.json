@@ -1,7 +1,22 @@
 {
- "taken": "2026-12-08T07:51:16+00:00",
+ "taken": "2026-12-09T03:36:31+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 175,
+    "kind": "issue",
+    "title": "Thank you for this great free PDF editor! Two questions and suggestions",
+    "state": "open",
+    "author": "Jlin-7",
+    "created": "2026-12-09T03:17:48Z",
+    "updated": "2026-12-09T03:17:48Z",
+    "closed": null,
+    "comments": 0,
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/175"
+   },
    {
     "number": 150,
     "kind": "issue",
