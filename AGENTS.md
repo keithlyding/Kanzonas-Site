@@ -62,15 +62,16 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
 - American spelling in all visible text.
 
 ## The help template: this repo is the single source of truth
-- How every Kanzonas app's user manual (Help > User manual, F1) looks and is written is
-  `help/template.json` (colors, sizes, style sheet) and `help/SPEC.md` (the owner's decision,
-  Dec 2026). Each app keeps its manual's contents and its window code, copies `template.json` in
-  unchanged and records the commit and SHA-256 (`help/README.md`). Change it only here, with the
-  owner's approval, run `help/check_template.py`, then ask each app's session to copy the new
-  version in. As with the logos, this session never edits the app repositories.
-- Every change to an app's help (its manual, help window, All commands, command list) is checked
-  with this session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`
-  and `help/template.json`, and ask the owner when the template itself would change.
+- The window every Kanzonas app shows its user manual in (Help > User manual, F1) is
+  `help/help_window.py`, and how to use it and write a manual for it is `help/SPEC.md` (the
+  owner's decisions, Dec 2026). Each app copies the window in unchanged and records the commit and
+  SHA-256 (`help/README.md`); the manual's contents are the app's. Change it only here, with the
+  owner's approval, try it on both apps' manuals (`help/try_window.py`), then send each app's
+  session the commit to copy in. As with the logos, this session never edits the app
+  repositories.
+- Every change to an app's help (its manual, All commands, command list) is checked with this
+  session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`, and ask
+  the owner when the template itself would change.
 
 ## Logos: this repo is the single source of truth
 - Every Kanzonas logo (kanzonas.com's, KanzonasPDF's, KanzonasCAD's, KanzonasSVG's) is made here, by
