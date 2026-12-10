@@ -3,14 +3,20 @@
 import os
 import sys
 import unittest
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import update_schedule as us  # noqa: E402
 
-NY = ZoneInfo("America/New_York")
-TOKYO = ZoneInfo("Asia/Tokyo")
+try:
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo("America/New_York")
+    TOKYO = ZoneInfo("Asia/Tokyo")
+    HAVE_TZDATA = True
+except Exception:  # Windows Python has no time zone database without the tzdata package
+    NY = timezone(timedelta(hours=-5))      # US Eastern in winter: right for the December tests
+    TOKYO = timezone(timedelta(hours=9))
+    HAVE_TZDATA = False
 
 
 def at(text, tz=NY):
@@ -93,6 +99,7 @@ class Rule(unittest.TestCase):
                       asleep=(at("2026-12-10 23:00"), at("2026-12-11 09:40")))
         self.assertEqual(app.checks, ["2026-12-10 09:00", "2026-12-11 09:40"])
 
+    @unittest.skipUnless(HAVE_TZDATA, "needs the time zone database (pip install tzdata on Windows)")
     def test_daylight_saving_mornings_at_eight_local(self):
         for day in ("2026-03-07", "2026-10-31"):            # US clocks change the next night
             app = App("2000-01-01")
