@@ -73,6 +73,11 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
 - Every change to an app's help (its manual, All commands, command list) is checked with this
   session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`, and ask
   the owner when the template itself would change.
+- What that check may require is only what `help/SPEC.md` and the template set (structure, ids,
+  where/shortcut/tip lines, menu names as the menu shows them, working links, American
+  spelling). The help's content is the app's: notes on wording or on what to say are
+  suggestions, never conditions for merging, and how a feature works is for the app and the
+  owner, not this session (the owner, 10 Dec 2026).
 
 ## Updates inside the apps: this repo is the single source of truth
 - How every Kanzonas app checks for updates and updates itself is `updates/SPEC.md` (the owner,
