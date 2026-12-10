@@ -1,46 +1,32 @@
-# help/: the Kanzonas user manual template (single source of truth)
+# help/: the Kanzonas help template (single source of truth)
 
-The user manual window every Kanzonas app shows (Help > User manual, F1), and the rules for
-writing the manual itself, are kept here and copied into the apps. Never change the copy in an
-app: change it here, then copy it out again (the owner's decision, Dec 2026, as for the logos in
-`brand/`).
+How every Kanzonas app's user manual (Help > User manual, F1) looks and is written. Kept here and
+copied into the apps (the owner's decision, Dec 2026, as for the logos in `brand/`). Each app
+keeps its manual's contents and its window code; this folder has the look and the rules.
 
 | File | What | Goes to |
 |---|---|---|
-| `kanzonas_manual.py` | The manual window: contents, search, Save as PDF (PySide6 only) | KanzonasPDF: `kanzonas/kanzonas_manual.py`; KanzonasCAD: `kanzonascad/kanzonas_manual.py`; KanzonasSVG: `kanzonassvg/kanzonas_manual.py` (when it moves to it) |
-| `SPEC.md` | How the window behaves and how to write a manual for it | Read here; each app's AGENTS.md points to it |
+| `template.json` | Colors (light, dark), text sizes, the style sheet | Copied into each app unchanged (KanzonasPDF: `kanzonas/help_template.json`; KanzonasCAD: `kanzonascad/help_template.json`) |
+| `SPEC.md` | The look, the window, how to write a manual for it | Read here; each app's AGENTS.md points to it |
+| `check_template.py` | Checks `template.json`; its `style_sheet()` shows how an app fills the style sheet | Stays here (the apps may use the same few lines) |
 
 ## Copying it into an app
 
 In the app's own session, on a branch (the site session never edits the app repositories):
 
-1. Copy `help/kanzonas_manual.py` from a commit of this repository into the app's package,
-   unchanged.
-2. Record where it came from in `assets/HELP_SOURCE.txt`: the Kanzonas-Site commit, and the
-   file's SHA-256 (`sha256sum`). A unit test in the app checks the file still matches that
-   record, so an edit made in the app fails the build.
-3. The app's `manual.py` keeps its own HTML (in each language) and opens the window:
-
-   ```python
-   from .kanzonas_manual import ManualWindow
-   win = ManualWindow("KanzonasCAD", manual_html(), tr=tr, parent=None,
-                      pdf_name="KanzonasCAD user manual", folder=last_folder)
-   win.show_at(anchor)          # anchor: a chapter's or section's id, or None
-   ```
-
-   Its "user manual covers every command" check can use `kanzonas_manual.plain_text(html)`.
+1. Copy `help/template.json` from a commit of this repository into the app's package,
+   unchanged, with a script like the logos' (`tools/update_help_template.py <site commit>`).
+2. Record where it came from (for example `assets/HELP_SOURCE.txt`): the Kanzonas-Site commit and
+   the file's SHA-256. A unit test in the app checks the file still matches that record, so an
+   edit made in the app fails the build.
+3. The app's help window reads its colors, sizes and style sheet from that file (the style sheet
+   uses `${name}` placeholders, filled with Python's `string.Template`, as `style_sheet()` in
+   `check_template.py` does) and follows `SPEC.md`.
 4. It's a user-facing change in the app: its manual, version, CHANGELOG and release notes, as
    its AGENTS.md says.
 
 ## Changing the template
 
-Change `kanzonas_manual.py` or `SPEC.md` here, raise `TEMPLATE_VERSION` for a change in how the
-window works, test it on the apps' real manuals (below), push, then ask each app's session to
-copy the new version in (step 1 and 2 above).
-
-Testing on the real manuals, from this repository with PySide6 installed:
-
-```
-QT_QPA_PLATFORM=offscreen python3 help/try_manual.py ../KanzonasPDF/kanzonas/manual.py MANUAL
-QT_QPA_PLATFORM=offscreen python3 help/try_manual.py ../kanzonascad/kanzonascad/manual.py _HTML
-```
+Change `template.json` or `SPEC.md` here (the owner approves the change), raise `version` in
+`template.json`, run `python3 help/check_template.py`, push, then ask each app's session to copy
+the new version in.
