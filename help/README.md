@@ -19,6 +19,9 @@ In the app's own session, on a branch (the site session never edits the app repo
    the repository, commit, path and SHA-256 (for example in `HELP_SOURCE.txt`). A unit test in
    the app fails if the copy doesn't match the record, so an edit made in the app fails the
    build. Nothing is fetched while the app runs.
+   Add a `.gitattributes` line for the copy, for example `kanzonas/help_window.py -text`: without
+   it, git on Windows checks the file out with CRLF line endings, its SHA-256 no longer matches
+   the record, and the Windows build fails (KanzonasPDF, 10 Dec 2026).
 2. The app opens it as `SPEC.md` shows, with its own manual, pictures and list of commands.
 3. It's a user-facing change in the app: its manual, version, CHANGELOG and release notes, as
    its AGENTS.md says. Before it merges, the app's session checks it with the site session.
