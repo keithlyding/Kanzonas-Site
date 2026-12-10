@@ -19,7 +19,8 @@ and the site session checks it against this file and answers, asking the owner w
 template itself would change.
 
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
-KanzonasPDF's, with 150% line height and 12 px after a paragraph).
+KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
+chapter opened, not a topic far down in it).
 
 ## Using it in an app
 
@@ -125,26 +126,44 @@ the name; a test in the app fails if a command has neither.
 
 ## The command line's list of commands
 
-Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD) or a command palette, the
-list of commands it suggests while you type works the same way (the owner, 10 Dec 2026), as
-KanzonasPDF's CAD command line does:
+Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD), the list of commands it
+suggests while you type works the same way (the owner, 10 Dec 2026), as KanzonasPDF's CAD
+command line does:
 
 - **Shows from 2 letters typed** (letters and digits counted), right above the line, at most 10
-  rows at once (more: it scrolls), at least as wide as the line (360 to 560 px).
+  rows at once (more: it scrolls). It is as wide as the line, but at least 360 and at most
+  560 px. It never takes the focus from the line.
 - **Matches the start of a name or of any word in it**, ignoring case and accents: "rot" finds
-  Rotate and Rotate page left, never letters scattered through a name. A short name (M, CO, RO)
-  finds its command. Each letter typed narrows the list.
-- **Order:** the app's own drawing commands first; then the others, those whose name starts with
-  what was typed before those where a later word does, then the ones used most recently.
-- **Each row:** the command's name, then its short name (CAD commands) or its menu path in
-  parentheses, then its shortcut.
-- **Picking:** Up and Down move through the list, Enter runs the one picked; a click runs it.
-  Escape closes the list. The list never takes the focus from the line.
-- **Enter without picking** runs only a sure match: a whole name, a short name, or the start of
-  exactly one command's name with at least 3 letters typed. Otherwise nothing runs, the text
-  stays selected, and the status bar says why ("Unknown command: ...", or "... could be several
-  commands: type more of the name, or pick one in the list with Up and Down and press Enter.").
-  Enter on an empty line repeats the last command.
+  Rotate and Rotate page left, never letters scattered through a name. A CAD command's short
+  name (M, CO, RO) finds it. Each letter typed narrows the list. Commands that can't be used now
+  (grayed out in the menus) are left out.
+- **Order:** the CAD commands first (Move, Copy, Rotate..., in their own order). Then the other
+  commands: those whose name starts with what was typed before those where a later word does;
+  within each, the most recently used first, then A to Z. Where two commands share a name (in
+  KanzonasPDF, the Markup tab's Rectangle and the Drawing tab's), the everyday one is listed and
+  the other is found by its fuller name ("drawing rect").
+- **Each row:** a CAD command shows "Name   SHORT   (CAD)"; any other command
+  "Name   (Menu path)   shortcut".
+- **Picking:** the first row is highlighted, but Enter runs a row only after Up or Down was
+  pressed; a click runs a row. Without Up or Down, Enter follows the sure-match rule below, so
+  a half-typed word never runs the wrong command.
+- **Enter runs only a sure match:** a CAD command's short name or name; a command's whole name
+  ("..." ignored); or the start of one command's name, or of a word in it, with at least 3
+  letters typed. Otherwise nothing runs, the text stays selected, and the status bar says why:
+  "Unknown command: ...", or "... could be several commands: type more of the name, or pick one
+  in the list with Up and Down and press Enter.", or, for a command that matches but can't be
+  used now, "... can't be used now (open a document first?)."
+- **Safety:** commands that close a window or take something out of the document run only when
+  typed in full (in KanzonasPDF: Exit, Close tab, Delete pages, Remove crop, Remove security,
+  Clear all digital signatures, Delete comments, Remove background, Remove watermarks, Delete
+  selected annotation). EX is Extend, never Exit.
+- **Escape** clears what was typed, which closes the list; with nothing typed, it cancels the
+  running command, or else what's started or selected.
+- **Enter on an empty line** repeats the last command.
+
+A command palette (KanzonasPDF's Ctrl+Shift+P) is a search box, not a command line, and keeps its
+own rules (the owner, 10 Dec 2026): letters in order anywhere in a name, recent commands shown
+with nothing typed, Enter runs the top row.
 
 ## Strings to translate
 
