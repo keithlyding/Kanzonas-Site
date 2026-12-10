@@ -98,6 +98,9 @@ Rules:
    in the HTML. Nothing deeper than `<h3>`: use `<b>` lead-ins inside a topic.
 2. **Under a topic's name**, all optional and in this order: shortcut, where; then a few
    numbered steps; then the details; tips where they help.
+   A shortcut line holds keys only, separated by ", ", " or " or " / ": each piece becomes one
+   key chip, so a word or a ";" in it ends up inside a chip. Another command's keys (Save As,
+   Redo) go in the text, or in a Keys | Command table when a topic has several.
 3. **Order:** the window and getting started first; the work, in the order people do it; then
    files, printing and settings; Updates and privacy; Keyboard shortcuts
    (`<h2 id="shortcuts">`, a two-column table, Keys | Command); and All commands last.
