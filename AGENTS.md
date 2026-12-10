@@ -79,7 +79,9 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   10 Dec 2026), and when it checks (the first start of the day and 8 AM, in the user's time zone)
   is `updates/update_schedule.py`, which each app copies in unchanged and records the commit and
   SHA-256 (`updates/README.md`). Change them only here, with the owner's approval, run
-  `python3 updates/test_update_schedule.py`, then tell each app's session the commit.
+  `python3 updates/test_update_schedule.py`, then tell each app's session the commit; each
+  builds it in with its next release that fixes or upgrades something anyway, never as a
+  release of its own (the owner, 10 Dec 2026).
 - Every change to an app's update behavior is checked with this session before it merges:
   check it against `updates/SPEC.md`, and ask the owner when the standard itself would change.
 

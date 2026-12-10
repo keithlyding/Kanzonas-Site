@@ -33,3 +33,7 @@ for the help window:
 Only with the owner's approval. Change `SPEC.md` or `update_schedule.py` here (raise
 `SCHEDULE_VERSION` and the version at the top of SPEC.md), run the tests, push, then tell each
 app's session the commit and the file's SHA-256.
+
+When the standard changes, the apps do nothing right away (the owner, 10 Dec 2026): each builds
+it in with its next release that fixes or upgrades something anyway, never as a release of its
+own.
