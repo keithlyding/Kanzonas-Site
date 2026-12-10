@@ -20,7 +20,8 @@ template itself would change.
 
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
-chapter opened, not a topic far down in it).
+chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
+together, 2 px apart).
 
 ## Using it in an app
 
@@ -68,7 +69,8 @@ It needs only Python's standard library and PySide6. It names no app.
 - **Sizes:** h1 2x the text size, h2 1.8x, h3 1.3x (2x the size in px above it); captions and
   breadcrumb 1 pt smaller.
 - **Spacing** (the owner, 10 Dec 2026: the old lines were "spaced way too tightly"): line height
-  150%, 12 px after a paragraph and after a tip box, 6 px between list items.
+  150%, 12 px after a paragraph and after a tip box, 6 px between list items. A shortcut and the
+  where line right under it are one block, 2 px apart (the owner, 10 Dec 2026).
 
 ## Writing the manual (the app's HTML)
 
