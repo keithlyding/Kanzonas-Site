@@ -66,9 +66,10 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   `help/help_window.py`, and how to use it and write a manual for it is `help/SPEC.md` (the
   owner's decisions, Dec 2026). Each app copies the window in unchanged and records the commit and
   SHA-256 (`help/README.md`); the manual's contents are the app's. Change it only here, with the
-  owner's approval, try it on both apps' manuals (`help/try_window.py`), then send each app's
-  session the commit to copy in. As with the logos, this session never edits the app
-  repositories.
+  owner's approval, try it on both apps' manuals (`help/try_window.py`), then tell each app's
+  session the commit; each copies it in the next time it changes its own help, or when the
+  owner asks (the owner, 10 Dec 2026), not right away. As with the logos, this session never
+  edits the app repositories.
 - Every change to an app's help (its manual, All commands, command list) is checked with this
   session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`, and ask
   the owner when the template itself would change.

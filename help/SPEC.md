@@ -10,7 +10,9 @@ dark mode, settings and translator. **The contents are the app's; the look and t
 this file's.**
 
 A change to the window is made here first, with the owner's approval through the site session,
-then each app's session copies the new version in (README.md in this folder).
+then each app's session copies the new version in (README.md in this folder). The apps don't
+copy a new version in right away: each does it the next time it changes its own help, or when
+the owner asks (the owner, 10 Dec 2026).
 
 **Every change to an app's help is checked with the site session first** (the owner, 10 Dec
 2026): before a change to an app's manual, its All commands chapter or its command line's list of

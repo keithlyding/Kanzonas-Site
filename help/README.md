@@ -29,8 +29,12 @@ In the app's own session, on a branch (the site session never edits the app repo
 ## Changing the template
 
 Only with the owner's approval. Change `help_window.py` (raise `TEMPLATE_VERSION`) or `SPEC.md`
-here, try it on both apps' real manuals, push, then send each app's session the commit and the
-file's SHA-256 to copy in:
+here, try it on both apps' real manuals, push, then tell each app's session the commit and the file's
+SHA-256.
+
+When the template changes, the apps do nothing right away (the owner, 10 Dec 2026): each copies
+the newest version in the next time it changes its own help, or when the owner asks for it.
+Try a change on the apps' real manuals before pushing:
 
 ```
 QT_QPA_PLATFORM=offscreen python3 help/try_window.py ../KanzonasPDF/kanzonas/manual.py MANUAL OUT
