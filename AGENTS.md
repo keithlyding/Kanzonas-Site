@@ -61,6 +61,14 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   with fixed links (release file names carry the version).
 - American spelling in all visible text.
 
+## The user manual template: this repo is the single source of truth
+- The user manual window every Kanzonas app shows (Help > User manual, F1: contents, search,
+  Save as PDF) is `help/kanzonas_manual.py`, and the rules for writing a manual for it are
+  `help/SPEC.md` (the owner's decision, Dec 2026). Apps copy the file in unchanged and record
+  the commit and SHA-256 (`help/README.md`); change it only here, test it on the apps' real
+  manuals (`help/try_manual.py`), then ask each app's session to copy the new version in. As
+  with the logos, this session never edits the app repositories.
+
 ## Logos: this repo is the single source of truth
 - Every Kanzonas logo (kanzonas.com's, KanzonasPDF's, KanzonasCAD's, KanzonasSVG's) is made here, by
   `brand/make_logos.py` from `brand/artwork/` and `brand/fonts/`. Change a logo only here,

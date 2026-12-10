@@ -56,6 +56,12 @@ sessions: see AGENTS.md.)
   sites (`/download/windows` ...) so Cloudflare counts download clicks anonymously (true
   conversion rate, no tracking); Spanish and Italian KanzonasPDF pages (`pdf.kanzonas.com/es/`,
   `/it/`); a shot-by-shot script for a first YouTube demo (KanzonasPDF takeoff on a floor plan).
+- Done (10 Dec 2026): **one user manual template for all the apps**, kept here as the single
+  source of truth (the owner's decision): `help/kanzonas_manual.py` (KanzonasCAD's window with its
+  chapter-and-section contents, live search lighting every match, Next/Previous and Save as PDF,
+  plus KanzonasPDF's translations through tr()), `help/SPEC.md` (how the window behaves and how to
+  write a manual), `help/README.md` (how an app copies it in) and `help/try_manual.py` (tried on
+  both apps' real manuals). Next: the PDF and CAD sessions copy it in; KanzonasSVG later.
 - Done (3 Dec 2026): **full refresh before the owner's LinkedIn and Facebook posts**, every page
   checked against the apps' READMEs, release notes and manuals: KanzonasPDF 1.17.16 (Find similar,
   cut-outs, wall area, drops, slope, quantities and waste, the Excel takeoff, the Drawing tab;
