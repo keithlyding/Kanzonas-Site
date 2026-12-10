@@ -76,7 +76,7 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
 
 ## Updates inside the apps: this repo is the single source of truth
 - How every Kanzonas app checks for updates and updates itself is `updates/SPEC.md` (the owner,
-  10 Dec 2026), and when it checks (8 AM in the user's time zone, or the first start after it)
+  10 Dec 2026), and when it checks (the first start of the day and 8 AM, in the user's time zone)
   is `updates/update_schedule.py`, which each app copies in unchanged and records the commit and
   SHA-256 (`updates/README.md`). Change them only here, with the owner's approval, run
   `python3 updates/test_update_schedule.py`, then tell each app's session the commit.

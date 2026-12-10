@@ -7,7 +7,7 @@ app (the owner's decision, 10 Dec 2026, as for the logos in `brand/` and the hel
 | File | What | Goes to |
 |---|---|---|
 | `SPEC.md` | What every app does: when it checks, what it asks, the update box, Update now | Read here; each app's AGENTS.md points to it |
-| `update_schedule.py` | When a check is due (8 AM local, or the first start after it). Standard library only; names no app | Copied in unchanged: KanzonasPDF `kanzonas/update_schedule.py`, KanzonasCAD `kanzonascad/update_schedule.py`, KanzonasSVG `kanzonassvg/update_schedule.py` |
+| `update_schedule.py` | When to check (the first start of the day, and 8 AM). Standard library only; names no app | Copied in unchanged: KanzonasPDF `kanzonas/update_schedule.py`, KanzonasCAD `kanzonascad/update_schedule.py`, KanzonasSVG `kanzonassvg/update_schedule.py` |
 | `test_update_schedule.py` | Its tests: `python3 updates/test_update_schedule.py` | Stays here (an app may copy it into its own tests) |
 
 ## Copying it into an app
@@ -21,8 +21,9 @@ for the help window:
    line for the copy (for example `kanzonas/update_schedule.py -text`), or git on Windows checks
    it out with CRLF line endings and the SHA-256 no longer matches. Nothing is fetched while the
    app runs.
-2. The app calls it as SPEC.md says, from start-up and a timer every `LOOK_EVERY_MS`, and saves
-   `last_check` and `last_attempt` in its own settings.
+2. The app calls it as SPEC.md says, at start-up and from one single-shot timer, saves the
+   day it was last opened in its own settings, and tells the user when a check can't reach
+   GitHub (SPEC.md).
 3. It's a user-facing change in the app: its manual (when it checks), version, CHANGELOG and
    release notes, as its AGENTS.md says. Before it merges, the app's session checks it with the
    site session.

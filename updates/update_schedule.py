@@ -1,96 +1,83 @@
 """When a Kanzonas app checks for updates by itself (the shared rule; see updates/SPEC.md).
 
-The owner's rule (10 Dec 2026): at 8 AM in the user's time zone, or the first time the app is
-opened after 8 AM. In other words, an app checks once per "update day", and an update day starts
-at 8:00 local time: if no check has succeeded since the most recent 8:00, a check is due.
+The owner's rule (10 Dec 2026): a Kanzonas app asks GitHub for updates only
+  - the first time it is opened each day (the computer's own calendar day), and
+  - at 8 AM, the computer's own time, if it is open then.
+Never at any other time, and never again to retry: a check that can't reach GitHub tells the
+user (the app shows that; see SPEC.md) and Help > Check for updates tries again.
 
 Copied unchanged into each app (the record of the copy is in the app; see updates/README.md).
 Standard library only, no Qt and no app's name, so every app can use it and it can be tested
-without a window. It decides only whether a check is due; asking GitHub, the update box and
-Update now stay in each app's own updates.py.
+without a window. It only decides when; asking GitHub, the update box and Update now stay in
+each app's own updates.py.
 
 How an app uses it:
-  - a few seconds after start-up, and then every LOOK_EVERY_MS while it stays open, call
-    is_due(now, last_check, last_attempt); if it says True, record now as last_attempt and ask
-    GitHub;
-  - when GitHub answers properly (a list of releases), record now as last_check;
-  - Help > Check for updates asks GitHub right away, whatever this says, and records
-    last_check too.
-Times are seconds since the epoch (time.time()), as the apps already store them.
+  - at start-up: if start_check_due(now, saved_day) is True, check (a few seconds after the
+    window is up); either way, save today_key(now) as the day it was last opened;
+  - target = next_eight(now); start a single-shot timer for wait_ms(now, target);
+  - when the timer fires: if eight_due(now, target) is True, check; then
+    target = next_eight(now) and start the timer again for wait_ms(now, target).
+The timer is only a look at the computer's clock: nothing goes over the network unless one of
+the two rules says so.
 """
 
-import math
-import time
 from datetime import datetime, timedelta
+import time
 
-SCHEDULE_VERSION = "1.0"
+SCHEDULE_VERSION = "2.0"
 
-CHECK_HOUR = 8                    # 8 AM, the computer's local time
-LOOK_EVERY_MS = 5 * 60 * 1000     # how often an open app looks whether a check is due
-RETRY_AFTER = 3600                # after a check that got no proper answer, wait this long
-CLOCK_SLACK = 60                  # a saved time this far in the future means the clock moved back
+CHECK_HOUR = 8                   # 8 AM, the computer's own time
+MAX_WAIT_MS = 3600 * 1000        # the timer looks at the clock at least this often (see below)
 
-
-def _number(value):
-    """A saved time as a float, or None when it is missing or unreadable."""
-    try:
-        value = float(value)
-    except (TypeError, ValueError):
-        return None             # nothing saved yet, or a damaged setting: as if never checked
-    return value if math.isfinite(value) and value > 0 else None
+# Why the timer is capped at an hour, not set once for 8:00: on some computers a timer doesn't
+# count time asleep, and a change of time zone or daylight saving moves 8:00. Looking at the
+# clock at least once an hour (no network) keeps the 8 AM check on time after either.
 
 
-def day_start(now=None, tz=None):
-    """The most recent CHECK_HOUR:00 at or before now, in seconds since the epoch.
+def today_key(now=None, tz=None):
+    """The computer's calendar day at now, as text ("2026-12-10"), to save at start-up."""
+    if now is None:
+        now = time.time()
+    return datetime.fromtimestamp(now, tz).strftime("%Y-%m-%d")
 
-    Without tz, the computer's own time zone and daylight saving rules are used. tz (a tzinfo,
-    for example zoneinfo.ZoneInfo) is for tests. The arithmetic is done on the wall clock, so a
-    day with a daylight saving change still starts at 8:00 local time.
+
+def start_check_due(now=None, saved_day=None, tz=None):
+    """At start-up: True when this is the first time the app is opened today.
+
+    saved_day is what the app saved at its last start (today_key), or None/"" when it has none.
+    A saved day that isn't today (an earlier day, a later one after the clock was set back, or
+    something unreadable) means this is the first start today.
+    """
+    return str(saved_day or "") != today_key(now, tz)
+
+
+def next_eight(now=None, tz=None):
+    """The next CHECK_HOUR:00 after now, in seconds since the epoch.
+
+    Worked out on the wall clock, so on a day with a daylight saving change it is still 8:00
+    local time. tz (a tzinfo, for example zoneinfo.ZoneInfo) is for tests; without it, the
+    computer's own time zone is used.
     """
     if now is None:
         now = time.time()
     local = datetime.fromtimestamp(now, tz)
-    start = local.replace(hour=CHECK_HOUR, minute=0, second=0, microsecond=0)
-    if start > local:
-        start -= timedelta(days=1)
-    return start.timestamp()
+    eight = local.replace(hour=CHECK_HOUR, minute=0, second=0, microsecond=0)
+    if eight <= local:
+        eight += timedelta(days=1)
+    return eight.timestamp()
 
 
-def next_day_start(now=None, tz=None):
-    """The next CHECK_HOUR:00 after now, in seconds since the epoch (for showing when)."""
-    if now is None:
-        now = time.time()
-    local = datetime.fromtimestamp(now, tz)
-    start = local.replace(hour=CHECK_HOUR, minute=0, second=0, microsecond=0)
-    if start <= local:
-        start += timedelta(days=1)
-    return start.timestamp()
+def eight_due(now, target):
+    """When the timer fires: True when the 8 AM the timer was aimed at has come.
 
-
-def is_due(now=None, last_check=None, last_attempt=None, tz=None):
-    """Whether the app should ask GitHub now.
-
-    last_check: when GitHub last answered properly (None if never).
-    last_attempt: when the app last asked by itself, answered or not (None if never).
-
-    Due when no check has succeeded since the most recent 8:00 local time; a copy that has
-    never checked is due at once. A saved time in the future (the clock was set back) counts
-    as no check. After an attempt that got no proper answer (offline, blocked, GitHub busy),
-    the next one waits RETRY_AFTER, so an offline computer doesn't ask every few minutes.
+    Also True when the computer was asleep at 8:00 and the timer fires later that day: that is
+    the 8 AM check, late. False when the timer fired early (it was capped, or the clock moved);
+    the app then aims again with next_eight.
     """
-    if now is None:
-        now = time.time()
-    last_check = _number(last_check)
-    last_attempt = _number(last_attempt)
-    if last_check is not None and last_check > now + CLOCK_SLACK:
-        last_check = None
-    if last_attempt is not None and last_attempt > now + CLOCK_SLACK:
-        last_attempt = None
-    start = day_start(now, tz)
-    if last_check is not None and last_check >= start:
-        return False
-    # an attempt in this update day that got no proper answer: wait before the next one
-    failed = last_attempt is not None and (last_check is None or last_attempt > last_check)
-    if failed and last_attempt >= start and now - last_attempt < RETRY_AFTER:
-        return False
-    return True
+    return target is not None and now >= target
+
+
+def wait_ms(now, target):
+    """How long the single-shot timer waits: until target, at most MAX_WAIT_MS, at least 1 s."""
+    ms = int((target - now) * 1000)
+    return max(1000, min(ms, MAX_WAIT_MS))

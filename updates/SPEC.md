@@ -1,46 +1,55 @@
 # How Kanzonas apps update (the shared standard)
 
-Version 1.0 (10 Dec 2026). This repository owns it, as it owns the logos and the help template
+Version 2.0 (10 Dec 2026). This repository owns it, as it owns the logos and the help template
 (the owner, 10 Dec 2026). It covers KanzonasPDF, KanzonasCAD and KanzonasSVG, and any later
-Kanzonas app. The apps did all of this before it was written down, except "When it checks",
-which is new in 1.0.
+Kanzonas app. The apps did all of this before it was written down, except "When it checks" and
+"When a check can't reach GitHub", which are new.
 
 Change this file and `update_schedule.py` only here, with the owner's approval. An app's session
 checks a change to its update behavior with the site session before it merges, as for its help.
 
-## When it checks (new in 1.0)
+## When it checks
 
-The owner's rule: **at 8 AM in the user's time zone, or the first time the app is opened after
-8 AM.**
+The owner's rule: an app asks GitHub for updates **only the first time it is opened each day,
+and at 8 AM if it is open then.** Never at any other time.
 
-- An "update day" starts at 8:00 on the computer's own clock, in its own time zone and with its
-  daylight saving rules. A check is due when no check has succeeded since the most recent 8:00.
-- **Opened after 8 AM** and not yet checked since: it checks a few seconds after start-up. It
-  doesn't check again that update day, however often it's opened.
-- **Opened before 8 AM**: it waits. If it's still open at 8:00, it checks then.
-- **Left open for days**: it checks at 8:00 each morning.
-- **Asleep at 8:00** (a laptop shut overnight): it checks within a few minutes of waking.
-- **Never checked** (a new copy, or settings lost): it checks a few seconds after start-up, even
-  before 8 AM.
-- **No proper answer** (offline, blocked, GitHub busy): the check counts as not done, and the
-  next try waits an hour, so an offline computer doesn't ask every few minutes. A failed try
-  before 8:00 doesn't hold back the 8:00 check.
-- **Clock set back** (a saved time in the future): treated as never checked.
-- **Help > Check for updates** asks right away, at any time, and counts as that update day's
-  check.
+- "Each day" and "8 AM" are the computer's own calendar and clock: its time zone and daylight
+  saving rules.
+- **First start of the day**, at any hour: it checks a few seconds after the window is up.
+  Opening it again that day doesn't check.
+- **Open at 8:00**: it checks at 8:00. So a copy first opened at 7:30 checks at 7:30 and at
+  8:00; one first opened at 9:00 checks at 9:00 only.
+- **Left open for days**: it checks at 8:00 each morning, and at no other time.
+- **Asleep at 8:00** (a laptop shut overnight, the app left open): the 8 AM check happens when
+  the computer wakes, within an hour of waking at most.
+- **No retries.** A check that fails is not repeated by itself; see the next section.
+- **Help > Check for updates** asks right away, at any time.
 
-How an app does it: the shared `update_schedule.py`, copied in unchanged (see README.md). A few
-seconds after start-up, and then every 5 minutes while the app is open (`LOOK_EVERY_MS`), it
-calls `is_due(now, last_check, last_attempt)`. That is only a comparison of two saved times:
-nothing goes over the network unless it says True. When it says True, the app saves the time as
-`last_attempt` and asks GitHub; when GitHub answers with a list of releases, it saves the time as
-`last_check`. Times are seconds since the epoch (`time.time()`). The app keeps them in its own
-settings under its own key names (KanzonasPDF and KanzonasCAD `update_last`, KanzonasSVG
-`updates/last`, for the last check).
+How an app does it: the shared `update_schedule.py`, copied in unchanged (see README.md).
 
-Why every 5 minutes, and not a timer set for 8:00: a timer doesn't count time asleep on every
-computer, and it misses a change of time zone or daylight saving. A look every 5 minutes is
-cheap and catches all of them, at most 5 minutes late.
+- At start-up: `start_check_due(now, saved_day)` says whether this is the first start today;
+  either way, the app then saves `today_key(now)` in its own settings.
+- While open: one single-shot timer, aimed at `next_eight(now)` but waiting at most an hour
+  (`wait_ms`). When it fires, `eight_due(now, target)` says whether 8:00 has come; then the
+  app aims it again. The timer only looks at the clock: nothing goes over the network unless
+  one of the two rules says so. It is capped at an hour because on some computers a timer
+  doesn't count time asleep, and a change of time zone or daylight saving moves 8:00.
+
+## When a check can't reach GitHub
+
+The user is always told; a check never fails silently (the owner, 10 Dec 2026).
+
+- Offline, blocked, a timeout, or an answer that isn't a list of releases: the app says so in
+  a notice the user sees without looking for it, for example "Couldn't check for updates:
+  no connection to GitHub." with a **Try again** button.
+- The notice doesn't block work: no box to close before going on (a bar at the top of the
+  window, or a status bar message that stays until it's dismissed or the next check succeeds).
+- It says what went wrong in plain words (no connection, GitHub didn't answer, GitHub sent
+  something unexpected, GitHub's limit for this network reached), never a bare error code.
+- **Try again** and **Help > Check for updates** ask again at once. Nothing else retries.
+- A failure that happened while the app was busy elsewhere (a dialog open) is still shown
+  once it closes.
+- With the automatic check turned off, there is no automatic check and so no notice.
 
 ## What it asks, and what it never does
 
@@ -52,8 +61,7 @@ cheap and catches all of them, at most 5 minutes late.
 - Each app checks only itself.
 - The automatic check only tells. Nothing is downloaded or installed until the user clicks
   **Update now**.
-- When offline or blocked, the automatic check says nothing. Help > Check for updates says what
-  happened.
+- When it can't reach GitHub, it says so (above).
 - Drafts are never offered. No app publishes pre-releases; if one ever does, it must not be
   offered (KanzonasSVG already skips them).
 - **Skip this version** in the update box: the automatic check doesn't tell about that version
@@ -100,6 +108,9 @@ Its release file names, its notes marks, its settings keys, its installer's AppI
 
 ## Version history
 
-- 1.0 (10 Dec 2026): written down from the three apps' updates.py; new: the 8 AM rule and
-  `update_schedule.py`, replacing "24 hours after the last check" (looked at hourly in
-  KanzonasPDF and KanzonasSVG, every 6 hours in KanzonasCAD).
+- 1.0 (10 Dec 2026): written down from the three apps' updates.py, with a first 8 AM rule
+  (8 AM or the first start after it, with retries).
+- 2.0 (10 Dec 2026, the owner: "That's too much"): checks only at the first start of the day
+  and at 8 AM; no retries; a check that can't reach GitHub always tells the user. Replaces
+  "24 hours after the last check" (looked at hourly in KanzonasPDF and KanzonasSVG, every
+  6 hours in KanzonasCAD), under which a failed automatic check said nothing.
