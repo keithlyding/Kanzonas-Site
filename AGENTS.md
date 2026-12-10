@@ -74,6 +74,15 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`, and ask
   the owner when the template itself would change.
 
+## Updates inside the apps: this repo is the single source of truth
+- How every Kanzonas app checks for updates and updates itself is `updates/SPEC.md` (the owner,
+  10 Dec 2026), and when it checks (8 AM in the user's time zone, or the first start after it)
+  is `updates/update_schedule.py`, which each app copies in unchanged and records the commit and
+  SHA-256 (`updates/README.md`). Change them only here, with the owner's approval, run
+  `python3 updates/test_update_schedule.py`, then tell each app's session the commit.
+- Every change to an app's update behavior is checked with this session before it merges:
+  check it against `updates/SPEC.md`, and ask the owner when the standard itself would change.
+
 ## Logos: this repo is the single source of truth
 - Every Kanzonas logo (kanzonas.com's, KanzonasPDF's, KanzonasCAD's, KanzonasSVG's) is made here, by
   `brand/make_logos.py` from `brand/artwork/` and `brand/fonts/`. Change a logo only here,
