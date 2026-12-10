@@ -153,7 +153,8 @@ command line does:
   a half-typed word never runs the wrong command.
 - **Enter runs only a sure match:** a CAD command's short name or name; a command's whole name
   ("..." ignored); or the start of one command's name, or of a word in it, with at least 3
-  letters typed. Otherwise nothing runs, the text stays selected, and the status bar says why:
+  letters typed. Otherwise nothing runs, the text stays selected, and the app says why (on the
+  status bar, or in its command-line history where it keeps one, as KanzonasCAD does):
   "Unknown command: ...", or "... could be several commands: type more of the name, or pick one
   in the list with Up and Down and press Enter.", or, for a command that matches but can't be
   used now, "... can't be used now (open a document first?)."
