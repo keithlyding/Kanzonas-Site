@@ -1,7 +1,7 @@
 {
  "apps": {
   "KanzonasCAD": {
-   "open_issues": 0,
+   "open_issues": 1,
    "releases": {
     "v0.10": {
      "files": {
@@ -1581,6 +1581,36 @@
      },
      "published": "2026-12-09T06:16:47Z"
     },
+    "v0.35.6": {
+     "files": {
+      "KanzonasCAD-v0.35.6-linux.tar.gz": 1,
+      "KanzonasCAD-v0.35.6-portable.zip": 3,
+      "KanzonasCAD-v0.35.6-setup.exe": 2,
+      "KanzonasCAD-v0.35.6-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T07:18:16Z"
+    },
+    "v0.35.7": {
+     "files": {
+      "KanzonasCAD-v0.35.7-linux.tar.gz": 1,
+      "KanzonasCAD-v0.35.7-portable.zip": 1,
+      "KanzonasCAD-v0.35.7-setup.exe": 6,
+      "KanzonasCAD-v0.35.7-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T14:33:36Z"
+    },
+    "v0.35.9": {
+     "files": {
+      "KanzonasCAD-v0.35.9-linux.tar.gz": 1,
+      "KanzonasCAD-v0.35.9-portable.zip": 1,
+      "KanzonasCAD-v0.35.9-setup.exe": 2,
+      "KanzonasCAD-v0.35.9-windows.zip": 1,
+      "KanzonasCAD-x86_64.AppImage": 1
+     },
+     "published": "2026-12-10T01:02:31Z"
+    },
     "v0.4": {
      "files": {
       "KanzonasCAD-v0.4-linux.tar.gz": 1,
@@ -1637,10 +1667,10 @@
      "published": "2026-11-04T04:00:00Z"
     }
    },
-   "stars": 2
+   "stars": 3
   },
   "KanzonasPDF": {
-   "open_issues": 2,
+   "open_issues": 4,
    "releases": {
     "v0.36": {
      "files": {
@@ -1933,7 +1963,7 @@
      "files": {
       "KanzonasPDF-macos-arm64.dmg": 3,
       "KanzonasPDF-portable.zip": 14,
-      "KanzonasPDF-v1.10.1-setup.exe": 79,
+      "KanzonasPDF-v1.10.1-setup.exe": 81,
       "KanzonasPDF-windows.zip": 5,
       "KanzonasPDF-x86_64.AppImage": 7
      },
@@ -1965,7 +1995,7 @@
       "KanzonasPDF-portable.zip": 2,
       "KanzonasPDF-v1.12-setup.exe": 5,
       "KanzonasPDF-windows.zip": 1,
-      "KanzonasPDF-x86_64.AppImage": 1
+      "KanzonasPDF-x86_64.AppImage": 2
      },
      "published": "2026-11-12T03:06:39Z"
     },
@@ -2531,11 +2561,11 @@
     },
     "v1.17.3": {
      "files": {
-      "KanzonasPDF-macos-arm64.dmg": 8,
-      "KanzonasPDF-portable.zip": 7,
-      "KanzonasPDF-v1.17.3-setup.exe": 27,
-      "KanzonasPDF-windows.zip": 7,
-      "KanzonasPDF-x86_64.AppImage": 12
+      "KanzonasPDF-macos-arm64.dmg": 9,
+      "KanzonasPDF-portable.zip": 8,
+      "KanzonasPDF-v1.17.3-setup.exe": 28,
+      "KanzonasPDF-windows.zip": 8,
+      "KanzonasPDF-x86_64.AppImage": 13
      },
      "published": "2026-11-27T18:03:53Z"
     },
@@ -2638,6 +2668,96 @@
       "KanzonasPDF-x86_64.AppImage": 4
      },
      "published": "2026-12-01T16:31:53Z"
+    },
+    "v1.18": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 2,
+      "KanzonasPDF-portable.zip": 3,
+      "KanzonasPDF-v1.18-setup.exe": 14,
+      "KanzonasPDF-windows.zip": 4,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T07:08:38Z"
+    },
+    "v1.18.1": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 2,
+      "KanzonasPDF-v1.18.1-setup.exe": 2,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T12:34:18Z"
+    },
+    "v1.18.2": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 3,
+      "KanzonasPDF-portable.zip": 3,
+      "KanzonasPDF-v1.18.2-setup.exe": 6,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T13:10:50Z"
+    },
+    "v1.18.3": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 3,
+      "KanzonasPDF-v1.18.3-setup.exe": 7,
+      "KanzonasPDF-windows.zip": 2,
+      "KanzonasPDF-x86_64.AppImage": 2
+     },
+     "published": "2026-12-09T17:03:47Z"
+    },
+    "v1.18.4": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 1,
+      "KanzonasPDF-v1.18.4-setup.exe": 3,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 2
+     },
+     "published": "2026-12-09T21:00:53Z"
+    },
+    "v1.18.5": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 1,
+      "KanzonasPDF-v1.18.5-setup.exe": 2,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T21:40:50Z"
+    },
+    "v1.19": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 1,
+      "KanzonasPDF-v1.19-setup.exe": 3,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-09T23:35:45Z"
+    },
+    "v1.19.1": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 3,
+      "KanzonasPDF-v1.19.1-setup.exe": 2,
+      "KanzonasPDF-windows.zip": 2,
+      "KanzonasPDF-x86_64.AppImage": 2
+     },
+     "published": "2026-12-10T01:27:41Z"
+    },
+    "v1.19.2": {
+     "files": {
+      "KanzonasPDF-macos-arm64.dmg": 1,
+      "KanzonasPDF-portable.zip": 1,
+      "KanzonasPDF-v1.19.2-setup.exe": 1,
+      "KanzonasPDF-windows.zip": 1,
+      "KanzonasPDF-x86_64.AppImage": 1
+     },
+     "published": "2026-12-10T02:10:56Z"
     },
     "v1.2": {
      "files": {
@@ -3009,8 +3129,8 @@
      "published": "2026-12-08T11:35:17Z"
     }
    },
-   "stars": 3
+   "stars": 4
   }
  },
- "taken": "2026-12-09T07:04:28+00:00"
+ "taken": "2026-12-10T03:46:09+00:00"
 }
