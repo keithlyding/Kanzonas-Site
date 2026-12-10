@@ -13,8 +13,15 @@ owns its manual's contents and its own window code**; what it takes from here is
 A change to either is made here first (the owner approves it through the site session), then
 each app's session copies the new version in (README.md in this folder).
 
+**Every change to an app's help is checked with the site session first** (the owner, 10 Dec
+2026): before a change to an app's manual, help window, All commands chapter or command list
+merges, its session sends the site session what changes (and a picture when it shows), and the
+site session checks it against this template and answers, asking the owner where the template
+itself would change. The contents stay the app's; this check is that they follow the template.
+
 Template version: `version` in `template.json` (2.0: the template KanzonasPDF's new help window
-introduced, with the owner's wider spacing).
+introduced, with the owner's wider spacing; 2.1: the command line's list of commands, and
+every help change checked with the site session first).
 
 ## The look
 
@@ -102,10 +109,28 @@ at 11 pt). A picture is never wider than the text column; a caption, when it has
   description the app keeps for commands whose tooltip only repeats the name; a test in the app
   fails if a command has neither.
 
-## Not part of this template
+## The command line's list of commands
 
-The apps' command lines and command palettes (how they suggest commands as you type) are the
-apps' own; only their list in All commands follows this template.
+Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD) or a command palette, the
+list of commands it suggests while you type works the same way (the owner, 10 Dec 2026), as
+KanzonasPDF's CAD command line does:
+
+- **Shows from 2 letters typed** (letters and digits counted), right above the line, at most 10
+  rows at once (more: it scrolls), at least as wide as the line (360 to 560 px).
+- **Matches the start of a name or of any word in it**, ignoring case and accents: "rot" finds
+  Rotate and Rotate page left, never letters scattered through a name. A short name (M, CO, RO)
+  finds its command. Each letter typed narrows the list.
+- **Order:** the app's own drawing commands first; then the others, those whose name starts with
+  what was typed before those where a later word does, then the ones used most recently.
+- **Each row:** the command's name, then its short name (CAD commands) or its menu path in
+  parentheses, then its shortcut.
+- **Picking:** Up and Down move through the list, Enter runs the one picked; a click runs it.
+  Escape closes the list. The list never takes the focus from the line.
+- **Enter without picking** runs only a sure match: a whole name, a short name, or the start of
+  exactly one command's name with at least 3 letters typed. Otherwise nothing runs, the text
+  stays selected, and the status bar says why ("Unknown command: ...", or "... could be several
+  commands: type more of the name, or pick one in the list with Up and Down and press Enter.").
+  Enter on an empty line repeats the last command.
 
 ## Strings to translate
 

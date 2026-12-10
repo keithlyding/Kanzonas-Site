@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "about": "The Kanzonas help template: colors, sizes and style sheet every Kanzonas app's help window uses. Kept in Kanzonas-Site/help (single source of truth); apps copy it in unchanged. See help/SPEC.md.",
   "colors": {
     "light": {"accent": "#1f5fa8", "tipbg": "#fff6d6", "tip": "#9a6b00", "key": "#e6e9ee",

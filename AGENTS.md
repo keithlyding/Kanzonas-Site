@@ -68,6 +68,9 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   unchanged and records the commit and SHA-256 (`help/README.md`). Change it only here, with the
   owner's approval, run `help/check_template.py`, then ask each app's session to copy the new
   version in. As with the logos, this session never edits the app repositories.
+- Every change to an app's help (its manual, help window, All commands, command list) is checked
+  with this session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`
+  and `help/template.json`, and ask the owner when the template itself would change.
 
 ## Logos: this repo is the single source of truth
 - Every Kanzonas logo (kanzonas.com's, KanzonasPDF's, KanzonasCAD's, KanzonasSVG's) is made here, by
