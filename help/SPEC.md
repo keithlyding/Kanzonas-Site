@@ -145,7 +145,8 @@ changing a rule here needs the owner's approval), as follows:
   Rotate and Rotate page left, never letters scattered through a name. A CAD command's short
   name (M, CO, RO) finds it. Each letter typed narrows the list. Commands that can't be used now
   (grayed out in the menus) are left out.
-- **Order:** the CAD commands first (Move, Copy, Rotate..., in their own order). Then the other
+- **Order:** a command whose short name or whole name was typed exactly comes first (see
+  Picking). Then the CAD commands (Move, Copy, Rotate..., in their own order). Then the other
   commands: those whose name starts with what was typed before those where a later word does;
   within each, the most recently used first, then A to Z. Where two commands share a name (in
   KanzonasPDF, the Markup tab's Rectangle and the Drawing tab's), the everyday one is listed and
@@ -159,8 +160,8 @@ changing a rule here needs the owner's approval), as follows:
   before Arc; EX: Extend). Space runs a row only after Up or Down, since a name can contain a
   space.
 - **With no list showing** (a name typed or pasted in one go), **Enter runs only a sure
-  match:** a CAD command's short name or name; a command's whole name ("..." ignored); or the start of one command's name, or of a word in it, with at least 3
-  letters typed. Otherwise nothing runs, the text stays selected, and the app says why (on the
+  match:** a CAD command's short name or name; a command's whole name ("..." ignored); or the
+  start of one command's name, or of a word in it, with at least 3 letters typed. Otherwise nothing runs, the text stays selected, and the app says why (on the
   status bar, or in its command-line history where it keeps one, as KanzonasCAD does):
   "Unknown command: ...", or "... could be several commands: type more of the name, or pick one
   in the list with Up and Down and press Enter.", or, for a command that matches but can't be
