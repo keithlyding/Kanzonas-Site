@@ -2969,9 +2969,9 @@
      "files": {
       "KanzonasPDF-macos-arm64.dmg": 1,
       "KanzonasPDF-portable.zip": 1,
-      "KanzonasPDF-v1.20.2-setup.exe": 9,
+      "KanzonasPDF-v1.20.2-setup.exe": 10,
       "KanzonasPDF-windows.zip": 1,
-      "KanzonasPDF-x86_64.AppImage": 1
+      "KanzonasPDF-x86_64.AppImage": 2
      },
      "published": "2026-12-11T06:02:56Z"
     },
@@ -3356,5 +3356,5 @@
    "stars": 4
   }
  },
- "taken": "2026-12-11T11:23:16+00:00"
+ "taken": "2026-12-11T11:45:56+00:00"
 }
