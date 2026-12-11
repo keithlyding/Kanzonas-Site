@@ -70,7 +70,7 @@ cad.kanzonas.com, `svg/` is svg.kanzonas.com.
   session the commit; each copies it in the next time it changes its own help, or when the
   owner asks (the owner, 10 Dec 2026), not right away. As with the logos, this session never
   edits the app repositories.
-- Every change to an app's help (its manual, All commands, command list) is checked with this
+- Every change to an app's help (its manual, All commands) is checked with this
   session before it merges (the owner, 10 Dec 2026): check it against `help/SPEC.md`, and ask
   the owner when the template itself would change.
 - What that check may require is only what `help/SPEC.md` and the template set (structure, ids,

@@ -15,8 +15,7 @@ copy a new version in right away: each does it the next time it changes its own 
 the owner asks (the owner, 10 Dec 2026).
 
 **Every change to an app's help is checked with the site session first** (the owner, 10 Dec
-2026): before a change to an app's manual, its All commands chapter or its command line's list of
-commands merges, its session sends the site session what changes (and a picture when it shows),
+2026): before a change to an app's manual or its All commands chapter merges, its session sends the site session what changes (and a picture when it shows),
 and the site session checks it against this file and answers, asking the owner where the
 template itself would change.
 
@@ -133,9 +132,10 @@ the name; a test in the app fails if a command has neither.
 
 ## The command line's list of commands
 
-Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD), the list of commands it
-suggests while you type works the same way (the owner, 10 Dec 2026), as KanzonasPDF's CAD
-command line does:
+How the command line works is the apps' own, not part of the help template (the owner, 11 Dec
+2026): changing it needs no check here. It's written down here so that both apps' command lines
+work alike. Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD), the list of
+commands it suggests while you type works this way:
 
 - **Shows from 2 letters typed** (letters and digits counted), right above the line, at most 10
   rows at once (more: it scrolls). It is as wide as the line, but at least 360 and at most
@@ -151,11 +151,14 @@ command line does:
   the other is found by its fuller name ("drawing rect").
 - **Each row:** a CAD command shows "Name   SHORT   (CAD)"; any other command
   "Name   (Menu path)   shortcut".
-- **Picking:** the first row is highlighted, but Enter runs a row only after Up or Down was
-  pressed; a click runs a row. Without Up or Down, Enter follows the sure-match rule below, so
-  a half-typed word never runs the wrong command.
-- **Enter runs only a sure match:** a CAD command's short name or name; a command's whole name
-  ("..." ignored); or the start of one command's name, or of a word in it, with at least 3
+- **Picking:** Enter runs the highlighted row, the first row included, with no need for Up or
+  Down (the owner, 11 Dec 2026: "whichever option in the drop down that is highlighted needs to
+  be able to press enter to select it"); Up and Down move the highlight, and a click runs a
+  row. A command whose short name or whole name was typed exactly is the first row (AR: Array
+  before Arc; EX: Extend). Space runs a row only after Up or Down, since a name can contain a
+  space.
+- **With no list showing** (a name typed or pasted in one go), **Enter runs only a sure
+  match:** a CAD command's short name or name; a command's whole name ("..." ignored); or the start of one command's name, or of a word in it, with at least 3
   letters typed. Otherwise nothing runs, the text stays selected, and the app says why (on the
   status bar, or in its command-line history where it keeps one, as KanzonasCAD does):
   "Unknown command: ...", or "... could be several commands: type more of the name, or pick one
