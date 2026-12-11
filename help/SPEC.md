@@ -15,14 +15,16 @@ copy a new version in right away: each does it the next time it changes its own 
 the owner asks (the owner, 10 Dec 2026).
 
 **Every change to an app's help is checked with the site session first** (the owner, 10 Dec
-2026): before a change to an app's manual or its All commands chapter merges, its session sends the site session what changes (and a picture when it shows),
+2026): before a change to an app's manual, its All commands chapter or its command line's list of
+commands merges, its session sends the site session what changes (and a picture when it shows),
 and the site session checks it against this file and answers, asking the owner where the
 template itself would change.
 
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
-together, 2 px apart).
+together, 2 px apart). Rule changes in this file with no change to the window: 11 Dec 2026, the command
+line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session).
 
 ## Using it in an app
 
@@ -132,10 +134,9 @@ the name; a test in the app fails if a command has neither.
 
 ## The command line's list of commands
 
-How the command line works is the apps' own, not part of the help template (the owner, 11 Dec
-2026): changing it needs no check here. It's written down here so that both apps' command lines
-work alike. Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD), the list of
-commands it suggests while you type works this way:
+Where an app has a command line (KanzonasPDF's CAD mode, KanzonasCAD), the list of commands it
+suggests while you type works the same way (the owner, 10 Dec 2026: part of the template;
+changing a rule here needs the owner's approval), as follows:
 
 - **Shows from 2 letters typed** (letters and digits counted), right above the line, at most 10
   rows at once (more: it scrolls). It is as wide as the line, but at least 360 and at most
