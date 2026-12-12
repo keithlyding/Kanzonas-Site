@@ -24,7 +24,7 @@ Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
 together, 2 px apart; 3.0.3: words in quotes are searched as whole words). Rule changes in this file with no change to the window: 11 Dec 2026, the command
-line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session).
+line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, short paragraphs (rule 7 under Writing the manual).
 
 ## Using it in an app
 
@@ -113,7 +113,13 @@ Rules:
 5. **Plain words**, short sentences, American spelling. Say what a thing does and how to use it;
    no marketing or filler ("seamless", "robust"). Escape `&`, `<`, `>`.
 6. **Platform differences** in the text where they matter ("On a Mac, Cmd instead of Ctrl").
-7. **Plain HTML otherwise**: Qt's text view shows HTML 4 and part of CSS 2 (no rounded corners
+7. **Short paragraphs** (the owner, 12 Dec 2026: "this is still largely unreadable... It needs
+   to have some separation"): no paragraph, list item or table cell over 150 words (the
+   KanzonasPDF manual's longest is 132). Each `<b>` lead-in that starts a new point starts its
+   own paragraph or list item, never the middle of one; a topic with many points is a list of
+   them, or several topics. `try_window.py` lists every block over the limit, and a help check
+   requires none.
+8. **Plain HTML otherwise**: Qt's text view shows HTML 4 and part of CSS 2 (no rounded corners
    or shadows; backgrounds only on tables and cells, which is why the tip box is a table). No
    scripts or style sheets in the manual: the look is this file's.
 

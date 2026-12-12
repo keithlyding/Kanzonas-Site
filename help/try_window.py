@@ -6,7 +6,9 @@ Reads the manual's HTML from that module's VARIABLE (a string literal: MANUAL in
 _HTML in KanzonasCAD), opens it in help_window.py, searches it, and saves pictures of the
 contents page and of the second chapter, light and dark, in OUT_DIR (default: the current
 folder). Headings without an id get one here (the window lists only <h2 id> and <h3 id>), and
-it says how many: an app's manual must give them their own.
+it says how many: an app's manual must give them their own. It also lists every paragraph, list
+item or table cell over LONGEST words (SPEC.md, Writing the manual, rule 7), and exits 1 if
+there is one.
 """
 import ast
 import os
@@ -27,6 +29,19 @@ def manual_html(path, name):
                                                 for t in node.targets):
             return node.value.value
     raise SystemExit("%s has no string %s" % (path, name))
+
+
+LONGEST = 150   # words in one paragraph, list item or table cell (SPEC.md, rule 7)
+
+
+def long_blocks(html):
+    """(words, the block's start) for each <p>, <li> or <td> over LONGEST words."""
+    found = []
+    for _tag, body in re.findall(r"<(p|li|td)\b[^>]*>(.*?)</\1>", html, re.S):
+        text = re.sub(r"<[^>]+>", " ", body).split()
+        if len(text) > LONGEST:
+            found.append((len(text), " ".join(text[:12])))
+    return found
 
 
 def dark_palette():
@@ -71,7 +86,12 @@ def main():
         app.processEvents()
         dlg.grab().save(os.path.join(out, "help-%s-chapter.png" % tag))
         dlg.close()
+    long = long_blocks(html)
+    for words, start in long:
+        sys.stdout.write("%d words: %s...\n" % (words, start))
+    sys.stdout.write("%d blocks over %d words\n" % (len(long), LONGEST))
+    return 1 if long else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
