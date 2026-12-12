@@ -119,7 +119,12 @@ Rules:
    one thing: what a command does, one option, one case. The next point starts a new paragraph
    or list item, and a `<b>` lead-in that names a new point starts one, never the middle of
    one. A command with many options is a short paragraph, then a list with one option per
-   item, or several topics. No word limit. `try_window.py` lists the blocks with a lead-in in
+   item, or several topics. No word limit.
+   **Skimmable** (the owner, 12 Dec 2026: "It needs to be skimmable to find the thing I'm
+   looking for"): someone scanning down the page finds their point from the starts of the
+   paragraphs alone. Each paragraph or list item about one option or case starts with its name
+   in bold (the setting, the key, the case: "<b>Turning a line:</b>", "<b>Joined lines:</b>");
+   the details follow it, and what's rare or historical ("Up to 0.24...") comes last or goes. `try_window.py` lists the blocks with a lead-in in
    their middle, as a start; the help check reads for the rest.
 8. **Plain HTML otherwise**: Qt's text view shows HTML 4 and part of CSS 2 (no rounded corners
    or shadows; backgrounds only on tables and cells, which is why the tip box is a table). No
