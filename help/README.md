@@ -8,7 +8,7 @@ for writing a manual for it. Kept here and copied into the apps (the owner's dec
 |---|---|---|
 | `help_window.py` | The help window (PySide6 and the standard library only; names no app) | Copied in unchanged: KanzonasPDF `kanzonas/help_window.py`, KanzonasCAD `kanzonascad/help_window.py` |
 | `SPEC.md` | How to use it, the look, how to write a manual, All commands, the command line's list | Read here; each app's AGENTS.md points to it |
-| `try_window.py` | Shows an app's real manual in the window and saves pictures, light and dark | Stays here |
+| `try_window.py` | Shows an app's real manual in the window, saves pictures, light and dark, and lists paragraphs over 150 words | Stays here |
 
 ## Copying it into an app
 
