@@ -23,7 +23,7 @@ template itself would change.
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
-together, 2 px apart; 3.0.3: words in quotes are searched as whole words). Rule changes in this file with no change to the window: 11 Dec 2026, the command
+together, 2 px apart; 3.0.3: words in quotes are searched as whole words; 3.0.4: A+ and A- change the text size, not only the margins (the owner, 12 Dec 2026: they only changed the margins), and the default is 12 pt, not 11). Rule changes in this file with no change to the window: 11 Dec 2026, the command
 line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, one thought per paragraph (rule 7 under Writing the manual).
 
 ## Using it in an app
@@ -56,7 +56,7 @@ It needs only Python's standard library and PySide6. It names no app.
 - **Bottom:** Previous chapter, Next chapter, Close. No button takes Enter.
 - **Keys:** Ctrl+F the search box; Enter or F3 the next place found, Shift+Enter or Shift+F3 the
   one before; Alt+Left / Alt+Right back and forward through the places visited; Ctrl+plus,
-  Ctrl+=, Ctrl+minus and Ctrl+wheel the text size: 9, 10, 11 (the default), 12, 13, 14, 16, 18
+  Ctrl+=, Ctrl+minus and Ctrl+wheel the text size: 9, 10, 11, 12 (the default), 13, 14, 16, 18
   and 20 pt, remembered.
 - **Search** covers every chapter as you type, ignoring capitals and accents: the whole phrase
   first, otherwise paragraphs holding all the words. A word or phrase typed in quotes ("arc",
