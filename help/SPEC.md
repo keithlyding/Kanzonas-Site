@@ -50,7 +50,7 @@ It needs only Python's standard library and PySide6. It names no app.
 - **Left:** the contents: "Contents" (the home page: the title, the introduction and the numbered
   chapter list), then "N. Chapter" with its "N.k Topic" items. While searching, the list of
   places found (chapter, topic and the words around it) takes its place.
-- **Right:** one chapter at a time, in a centered column 760 px wide at 11 pt (scaled with the
+- **Right:** one chapter at a time, in a centered column 760 px wide at 12 pt (scaled with the
   text size), a "Contents > N. Chapter" line above its title, links to the chapters before and
   after it at the end.
 - **Bottom:** Previous chapter, Next chapter, Close. No button takes Enter.
@@ -135,7 +135,7 @@ Rules:
 Drawn by the app when shown (the `kz:` names are the app's own: a ribbon group, an icon, a
 sample page, a sample rung...), in the colors of the theme shown, never stored screenshots that
 go stale. Any shape fits: a page, an icon, or a wide, short strip (KanzonasCAD's rungs, about
-760 x 130 px at 11 pt). A picture is never wider than the text column.
+760 x 130 px at 12 pt). A picture is never wider than the text column.
 
 ### All commands
 
