@@ -6,9 +6,9 @@ Reads the manual's HTML from that module's VARIABLE (a string literal: MANUAL in
 _HTML in KanzonasCAD), opens it in help_window.py, searches it, and saves pictures of the
 contents page and of the second chapter, light and dark, in OUT_DIR (default: the current
 folder). Headings without an id get one here (the window lists only <h2 id> and <h3 id>), and
-it says how many: an app's manual must give them their own. It also lists every paragraph, list
-item or table cell over LONGEST words (SPEC.md, Writing the manual, rule 7), and exits 1 if
-there is one.
+it says how many: an app's manual must give them their own. It also lists each paragraph, list
+item or table cell with a bold lead-in in its middle (". <b>Another point:</b>"): a second
+thought that should start its own (SPEC.md, Writing the manual, rule 7).
 """
 import ast
 import os
@@ -31,16 +31,18 @@ def manual_html(path, name):
     raise SystemExit("%s has no string %s" % (path, name))
 
 
-LONGEST = 150   # words in one paragraph, list item or table cell (SPEC.md, rule 7)
+LEAD_IN = re.compile(r"[.;)]\s+<b>([^<]{2,60}?)(?::\s*</b>|</b>\s*:)")
 
 
-def long_blocks(html):
-    """(words, the block's start) for each <p>, <li> or <td> over LONGEST words."""
+def mid_lead_ins(html):
+    """(lead-ins, the block's start) for each <p>, <li> or <td> with a <b>...:</b> lead-in
+    after a sentence of its own: a new point in the middle of a block."""
     found = []
     for _tag, body in re.findall(r"<(p|li|td)\b[^>]*>(.*?)</\1>", html, re.S):
-        text = re.sub(r"<[^>]+>", " ", body).split()
-        if len(text) > LONGEST:
-            found.append((len(text), " ".join(text[:12])))
+        leads = LEAD_IN.findall(body)
+        if leads:
+            start = " ".join(re.sub(r"<[^>]+>", " ", body).split()[:10])
+            found.append((leads, start))
     return found
 
 
@@ -86,12 +88,11 @@ def main():
         app.processEvents()
         dlg.grab().save(os.path.join(out, "help-%s-chapter.png" % tag))
         dlg.close()
-    long = long_blocks(html)
-    for words, start in long:
-        sys.stdout.write("%d words: %s...\n" % (words, start))
-    sys.stdout.write("%d blocks over %d words\n" % (len(long), LONGEST))
-    return 1 if long else 0
+    mixed = mid_lead_ins(html)
+    for leads, start in mixed:
+        sys.stdout.write("%s...: %s\n" % (start, "; ".join(" ".join(x.split()) for x in leads)))
+    sys.stdout.write("%d blocks with a lead-in in the middle\n" % len(mixed))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

@@ -24,7 +24,7 @@ Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
 together, 2 px apart; 3.0.3: words in quotes are searched as whole words). Rule changes in this file with no change to the window: 11 Dec 2026, the command
-line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, short paragraphs (rule 7 under Writing the manual).
+line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, one thought per paragraph (rule 7 under Writing the manual).
 
 ## Using it in an app
 
@@ -113,12 +113,14 @@ Rules:
 5. **Plain words**, short sentences, American spelling. Say what a thing does and how to use it;
    no marketing or filler ("seamless", "robust"). Escape `&`, `<`, `>`.
 6. **Platform differences** in the text where they matter ("On a Mac, Cmd instead of Ctrl").
-7. **Short paragraphs** (the owner, 12 Dec 2026: "this is still largely unreadable... It needs
-   to have some separation"): no paragraph, list item or table cell over 150 words (the
-   KanzonasPDF manual's longest is 132). Each `<b>` lead-in that starts a new point starts its
-   own paragraph or list item, never the middle of one; a topic with many points is a list of
-   them, or several topics. `try_window.py` lists every block over the limit, and a help check
-   requires none.
+7. **One thought per paragraph** (the owner, 12 Dec 2026: "It needs to have some separation
+   between, like, paragraphs and stuff"; "I don't want paragraphs to be limited by word count.
+   But they do need to be limited by thought."): each paragraph, list item or table cell says
+   one thing: what a command does, one option, one case. The next point starts a new paragraph
+   or list item, and a `<b>` lead-in that names a new point starts one, never the middle of
+   one. A command with many options is a short paragraph, then a list with one option per
+   item, or several topics. No word limit. `try_window.py` lists the blocks with a lead-in in
+   their middle, as a start; the help check reads for the rest.
 8. **Plain HTML otherwise**: Qt's text view shows HTML 4 and part of CSS 2 (no rounded corners
    or shadows; backgrounds only on tables and cells, which is why the tip box is a table). No
    scripts or style sheets in the manual: the look is this file's.
