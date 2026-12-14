@@ -23,7 +23,7 @@ template itself would change.
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
-together, 2 px apart; 3.0.3: words in quotes are searched as whole words; 3.0.4: A+ and A- change the text size, not only the margins (the owner, 12 Dec 2026: they only changed the margins), and the default is 12 pt, not 11). Rule changes in this file with no change to the window: 11 Dec 2026, the command
+together, 2 px apart; 3.0.3: words in quotes are searched as whole words; 3.0.4: A+ and A- change the text size, not only the margins (the owner, 12 Dec 2026: they only changed the margins), and the default is 12 pt, not 11; 3.0.5: search as you type starts at the second letter, Enter searches for one, the list shows the first 200 places and how many more, and the window can be maximized (the owner, 14 Dec 2026: search was slow, each letter waiting; "the help file should be able to be maximized to fill the whole screen")). Rule changes in this file with no change to the window: 11 Dec 2026, the command
 line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, one thought per paragraph (rule 7 under Writing the manual).
 
 ## Using it in an app
@@ -46,10 +46,13 @@ It needs only Python's standard library and PySide6. It names no app.
 
 ## The window
 
+- **Window:** a window of its own with minimize, maximize and close buttons (maximized, it
+  fills the screen); it opens at 1080 x 760.
 - **Top:** Back, Forward, Contents, the search box (it stretches), "n of total", A-, A+.
 - **Left:** the contents: "Contents" (the home page: the title, the introduction and the numbered
   chapter list), then "N. Chapter" with its "N.k Topic" items. While searching, the list of
-  places found (chapter, topic and the words around it) takes its place.
+  places found (chapter, topic and the words around it) takes its place: the first 200, then a
+  line "N more: Enter goes through them all".
 - **Right:** one chapter at a time, in a centered column 760 px wide at 12 pt (scaled with the
   text size), a "Contents > N. Chapter" line above its title, links to the chapters before and
   after it at the end.
@@ -58,7 +61,8 @@ It needs only Python's standard library and PySide6. It names no app.
   one before; Alt+Left / Alt+Right back and forward through the places visited; Ctrl+plus,
   Ctrl+=, Ctrl+minus and Ctrl+wheel the text size: 9, 10, 11, 12 (the default), 13, 14, 16, 18
   and 20 pt, remembered.
-- **Search** covers every chapter as you type, ignoring capitals and accents: the whole phrase
+- **Search** covers every chapter as you type, from the second letter (one letter is found
+  almost everywhere: Enter searches for it), ignoring capitals and accents: the whole phrase
   first, otherwise paragraphs holding all the words. A word or phrase typed in quotes ("arc",
   "fit page"; also “”, „ and «») is found as whole words only: "arc" finds Arc but not
   search or arcs (the owner, 11 Dec 2026); words outside quotes are found inside others, as
@@ -198,5 +202,5 @@ with nothing typed, Enter runs the top row.
 The window's own words, for each app's translations: "Back (Alt+Left)", "Close", "Contents",
 "Forward (Alt+Right)", "Larger text (Ctrl+plus)", "Next chapter", "Not found", "Places found",
 "Previous chapter", "Search the manual", "Search the manual: Enter for the next place,
-Shift+Enter for the one before", "Shortcut:", "Smaller text (Ctrl+minus)", "Tip:", "{n} found",
+Shift+Enter for the one before", "Shortcut:", "{n} more: Enter goes through them all", "Smaller text (Ctrl+minus)", "Tip:", "{n} found",
 "{n} of {total}".
