@@ -856,5 +856,32 @@
     "people": 5
    }
   }
+ },
+ {
+  "taken": "2026-12-14T10:11:15+00:00",
+  "since": "2026-12-13T09:45:59+00:00",
+  "apps": {
+   "KanzonasPDF": {
+    "total": 2641,
+    "stars": 16,
+    "releases": 157,
+    "new": 36,
+    "people": 26
+   },
+   "KanzonasCAD": {
+    "total": 1398,
+    "stars": 4,
+    "releases": 199,
+    "new": 34,
+    "people": 14
+   },
+   "KanzonasSVG": {
+    "total": 286,
+    "stars": 4,
+    "releases": 25,
+    "new": 3,
+    "people": 3
+   }
+  }
  }
 ]

@@ -1,16 +1,31 @@
 {
- "taken": "2026-12-13T09:45:59+00:00",
+ "taken": "2026-12-14T10:11:15+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 212,
+    "kind": "issue",
+    "title": "Document Properties dialogue for viewing and editing PDF metadata",
+    "state": "closed",
+    "author": "faded-indigo",
+    "created": "2026-12-13T15:38:24Z",
+    "updated": "2026-12-14T04:55:54Z",
+    "closed": "2026-12-14T04:55:44Z",
+    "comments": 1,
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/212"
+   },
    {
     "number": 206,
     "kind": "issue",
     "title": "Cmyk",
-    "state": "open",
+    "state": "closed",
     "author": "MrWorldAr",
     "created": "2026-12-11T16:36:06Z",
-    "updated": "2026-12-12T13:46:29Z",
-    "closed": null,
+    "updated": "2026-12-13T17:15:13Z",
+    "closed": "2026-12-13T17:15:13Z",
     "comments": 2,
     "labels": [
      "enhancement"
@@ -21,11 +36,11 @@
     "number": 182,
     "kind": "issue",
     "title": "Some newer suggestions",
-    "state": "open",
+    "state": "closed",
     "author": "MrWorldAr",
     "created": "2026-12-09T13:28:36Z",
-    "updated": "2026-12-10T08:07:56Z",
-    "closed": null,
+    "updated": "2026-12-13T17:15:48Z",
+    "closed": "2026-12-13T17:15:48Z",
     "comments": 1,
     "labels": [
      "enhancement"
