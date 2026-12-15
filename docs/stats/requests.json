@@ -1,7 +1,22 @@
 {
- "taken": "2026-12-14T10:11:15+00:00",
+ "taken": "2026-12-15T16:12:55+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 217,
+    "kind": "issue",
+    "title": "Equal tab sizes",
+    "state": "open",
+    "author": "MrWorldAr",
+    "created": "2026-12-15T14:33:06Z",
+    "updated": "2026-12-15T14:33:06Z",
+    "closed": null,
+    "comments": 0,
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/217"
+   },
    {
     "number": 212,
     "kind": "issue",
