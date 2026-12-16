@@ -17,7 +17,10 @@
       "schematic": "Schematics",
       "panel": "Panel layouts",
       "imported-dwg": "AutoCAD Electrical drawings",
-      "cables": "Cables and pull lists"
+      "cables": "Cables and pull lists",
+      "cable-marks": "Cable marks",
+      "revision": "Revisions",
+      "bom": "Bill of materials"
     },
     "svg": {
       "screenshot": "A logo traced",
