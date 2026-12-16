@@ -1,7 +1,22 @@
 {
- "taken": "2026-12-15T16:12:55+00:00",
+ "taken": "2026-12-16T09:56:59+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 218,
+    "kind": "issue",
+    "title": "Freehand shape capture and erasor",
+    "state": "closed",
+    "author": "MrWorldAr",
+    "created": "2026-12-15T17:34:58Z",
+    "updated": "2026-12-15T20:34:50Z",
+    "closed": "2026-12-15T18:56:00Z",
+    "comments": 2,
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/218"
+   },
    {
     "number": 217,
     "kind": "issue",
@@ -9,9 +24,9 @@
     "state": "open",
     "author": "MrWorldAr",
     "created": "2026-12-15T14:33:06Z",
-    "updated": "2026-12-15T14:33:06Z",
+    "updated": "2026-12-16T00:27:40Z",
     "closed": null,
-    "comments": 0,
+    "comments": 3,
     "labels": [
      "enhancement"
     ],
@@ -66,12 +81,12 @@
     "number": 179,
     "kind": "issue",
     "title": "some suggestions to make this great app better.",
-    "state": "open",
+    "state": "closed",
     "author": "MrWorldAr",
     "created": "2026-12-09T08:09:20Z",
-    "updated": "2026-12-12T17:45:07Z",
-    "closed": null,
-    "comments": 13,
+    "updated": "2026-12-15T20:34:51Z",
+    "closed": "2026-12-15T18:55:14Z",
+    "comments": 14,
     "labels": [
      "enhancement"
     ],
@@ -84,9 +99,9 @@
     "state": "open",
     "author": "Jlin-7",
     "created": "2026-12-09T03:17:48Z",
-    "updated": "2026-12-12T05:38:41Z",
+    "updated": "2026-12-16T05:38:50Z",
     "closed": null,
-    "comments": 4,
+    "comments": 5,
     "labels": [
      "enhancement"
     ],
@@ -106,21 +121,6 @@
      "enhancement"
     ],
     "url": "https://github.com/keithlyding/KanzonasPDF/issues/150"
-   },
-   {
-    "number": 120,
-    "kind": "issue",
-    "title": "Command/option to toggle line thickness view",
-    "state": "closed",
-    "author": "cloydcc-dev",
-    "created": "2026-11-22T09:29:41Z",
-    "updated": "2026-11-23T16:25:43Z",
-    "closed": "2026-11-23T05:49:55Z",
-    "comments": 1,
-    "labels": [
-     "enhancement"
-    ],
-    "url": "https://github.com/keithlyding/KanzonasPDF/issues/120"
    }
   ],
   "KanzonasCAD": [],
