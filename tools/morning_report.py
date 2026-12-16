@@ -9,8 +9,12 @@ docs/stats/. Prints the report and writes its graphs to OUT_DIR. **It never writ
 numbers into this repository** (they're private: the full history is kept in the private
 Kanzonas-Site-Data repo). Read only. Nothing is collected inside the apps.
 
-Cloudflare keeps exact counts for about a week, then a 1-in-10 sample: older days are marked as
-estimates.
+Cloudflare keeps exact counts for about a week, then a 1-in-10 sample. So the days the private
+archive saved exactly (its data/visitors/YYYY-MM-DD.json with sample_interval 1) are read from it
+when a checkout of Kanzonas-Site-Data is at hand: --archive DIR, or $KANZONAS_SITE_DATA, or a
+kanzonas-site-data folder beside this checkout. Only the totals are read, on this computer, and
+printed in the report; nothing from it is written into this repository. Without the archive,
+older days are Cloudflare's estimates, marked ~.
 """
 import argparse
 import datetime
@@ -77,6 +81,35 @@ def cloudflare(start, end, parts):
     return d["data"]["viewer"]["accounts"][0]
 
 
+def find_archive(given):
+    """The Kanzonas-Site-Data checkout's data/visitors folder, or None."""
+    for d in (given, os.environ.get("KANZONAS_SITE_DATA"),
+              os.path.join(os.path.dirname(os.path.dirname(HERE)), "kanzonas-site-data")):
+        if d and os.path.isdir(os.path.join(d, "data", "visitors")):
+            return os.path.join(d, "data", "visitors")
+    return None
+
+
+def archive_days(folder):
+    """{date: {site: visits}} for every day the archive saved exactly (sample_interval 1)."""
+    out = {}
+    if not folder:
+        return out
+    for f in sorted(os.listdir(folder)):
+        if not f.endswith(".json"):
+            continue
+        with open(os.path.join(folder, f)) as fh:
+            d = json.load(fh)
+        if d.get("sample_intervals", {}).get("sites", d.get("sample_interval")) != 1:
+            continue
+        per = {k: 0 for k in SITES}
+        for r in d.get("sites", []):
+            if site(r["requestHost"]) in per:
+                per[site(r["requestHost"])] += r["visits"]
+        out[datetime.date.fromisoformat(d["day"])] = per
+    return out
+
+
 def site(h):
     return ALIAS.get(h, h)
 
@@ -124,6 +157,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out")
     p.add_argument("--day", help="the day to report on (default: yesterday, US Eastern)")
+    p.add_argument("--archive", help="a checkout of the private Kanzonas-Site-Data repository")
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     day = datetime.date.fromisoformat(a.day) if a.day else datetime.datetime.now(TZ).date() - datetime.timedelta(days=1)
@@ -166,12 +200,18 @@ def main():
             sampled[t.date()] = True
         if t.date() == day:
             hours_y[s][t.hour] += x["sum"]["visits"]
+    archive = archive_days(find_archive(a.archive))
+    for d, per in archive.items():
+        if sampled.get(d) or d not in days:             # an exact saved day beats a sample, never Cloudflare's exact count
+            days[d] = per
+            sampled.pop(d, None)
     all_days = [week_start - datetime.timedelta(days=21) + datetime.timedelta(days=i) for i in range((day - week_start).days + 22)]
     total = {d: sum(days.get(d, {}).values()) for d in all_days}
     y = total[day]
     prev7 = [total[day - datetime.timedelta(days=i)] for i in range(1, 8)]
     avg7 = sum(prev7) / 7
     best = max(total.values())
+    record = max([v for d, v in total.items() if not sampled.get(d)] + [sum(per.values()) for per in archive.values()])
     est = lambda d: "~" if sampled.get(d) else ""
 
     out = []
@@ -180,7 +220,7 @@ def main():
     w("")
     w("HEADLINE")
     w("- %d visits yesterday%s; the 7 days before averaged %.0f (%+.0f%%). Same weekday last week: %s%d."
-      % (y, " (the best day in these four weeks)" if y == best else "", avg7, (y - avg7) / avg7 * 100 if avg7 else 0,
+      % (y, " (the best day on record)" if archive and y >= record else " (the best day in these four weeks)" if y == best else "", avg7, (y - avg7) / avg7 * 100 if avg7 else 0,
          est(day - datetime.timedelta(days=7)), total[day - datetime.timedelta(days=7)]))
     w("")
     w("SITES YESTERDAY (visits; same weekday last week in brackets)")
@@ -220,7 +260,8 @@ def main():
     w("WEEKS (Mon-Sun, exact only): " + ("; ".join("week of %s %d%s" % (ws.strftime("%d %b"), sum(per.values()),
                                                           " (%d days)" % len(ds) if len(ds) < 7 else "") for ws, ds, per in exact)
                                          or "none counted exactly yet")
-      + ". Older weeks are only kept exactly in the private data archive.")
+      + (". Days older than about a week are from the private data archive." if archive
+         else ". Older weeks are only kept exactly in the private data archive (pass --archive)."))
     w("")
 
     # downloads and requests (public snapshots)
