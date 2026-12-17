@@ -23,7 +23,7 @@ template itself would change.
 Template version: `TEMPLATE_VERSION` in `help_window.py` (3.0: the shared window, from
 KanzonasPDF's, with 150% line height and 12 px after a paragraph; 3.0.1: the contents mark the
 chapter opened, not a topic far down in it; 3.0.2: a shortcut and the where line under it sit
-together, 2 px apart; 3.0.3: words in quotes are searched as whole words; 3.0.4: A+ and A- change the text size, not only the margins (the owner, 12 Dec 2026: they only changed the margins), and the default is 12 pt, not 11; 3.0.5: search as you type starts at the second letter, Enter searches for one, the list shows the first 200 places and how many more, and the window can be maximized (the owner, 14 Dec 2026: search was slow, each letter waiting; "the help file should be able to be maximized to fill the whole screen")). Rule changes in this file with no change to the window: 11 Dec 2026, the command
+together, 2 px apart; 3.0.3: words in quotes are searched as whole words; 3.0.4: A+ and A- change the text size, not only the margins (the owner, 12 Dec 2026: they only changed the margins), and the default is 12 pt, not 11; 3.0.5: search as you type starts at the second letter, Enter searches for one, the list shows the first 200 places and how many more, and the window can be maximized (the owner, 14 Dec 2026: search was slow, each letter waiting; "the help file should be able to be maximized to fill the whole screen"); 3.0.6: F1 finds a tool named in Chinese, Japanese or Korean inside a topic's title, as these languages put no spaces between words (KanzonasPDF's Chinese manual, 17 Dec 2026; the owner approved)). Rule changes in this file with no change to the window: 11 Dec 2026, the command
 line's list: Enter runs the highlighted row (the owner's approval, given to the KanzonasCAD session); 12 Dec 2026, one thought per paragraph (rule 7 under Writing the manual).
 
 ## Using it in an app
@@ -40,6 +40,7 @@ dlg = help_window.ManualDialog(
     dark=lambda: is_dark,                       # else read from the palette
     settings=qsettings, settings_key="manual_size")             # where the text size is kept
 dlg.show_topic("Wire numbers")                  # F1: exact name, then starts-with, then a word
+                                                # (a Chinese, Japanese or Korean name: anywhere in a title)
 ```
 
 It needs only Python's standard library and PySide6. It names no app.
