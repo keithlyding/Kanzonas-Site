@@ -120,6 +120,22 @@ img { max-width: 100%; height: auto; display: block; }
   margin: 0 auto 28px;
 }
 
+.hero .announce {
+  display: inline-block;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  max-width: 680px;
+  font-size: 16px;
+}
+.hero .announce a { color: var(--text); text-decoration: none; }
+.hero .announce > a:hover strong { text-decoration: underline; }
+.hero .announce .langs { display: block; }
+.hero .announce small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+.hero .announce small a { color: var(--accent); text-decoration: underline; }
+
 /* Buttons */
 .actions {
   display: flex;
