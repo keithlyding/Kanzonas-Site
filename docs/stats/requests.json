@@ -1,7 +1,22 @@
 {
- "taken": "2026-12-18T01:43:23+00:00",
+ "taken": "2026-12-19T01:38:16+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 237,
+    "kind": "issue",
+    "title": "Title bar little changes",
+    "state": "open",
+    "author": "MrWorldAr",
+    "created": "2026-12-18T20:09:29Z",
+    "updated": "2026-12-18T20:09:29Z",
+    "closed": null,
+    "comments": 0,
+    "labels": [
+     "enhancement"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/237"
+   },
    {
     "number": 218,
     "kind": "issue",
@@ -21,12 +36,12 @@
     "number": 217,
     "kind": "issue",
     "title": "Equal tab sizes",
-    "state": "open",
+    "state": "closed",
     "author": "MrWorldAr",
     "created": "2026-12-15T14:33:06Z",
-    "updated": "2026-12-17T08:39:25Z",
-    "closed": null,
-    "comments": 6,
+    "updated": "2026-12-18T19:58:50Z",
+    "closed": "2026-12-18T19:58:50Z",
+    "comments": 9,
     "labels": [
      "enhancement"
     ],
