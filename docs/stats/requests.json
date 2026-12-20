@@ -1,17 +1,17 @@
 {
- "taken": "2026-12-19T01:38:16+00:00",
+ "taken": "2026-12-20T01:23:50+00:00",
  "apps": {
   "KanzonasPDF": [
    {
     "number": 237,
     "kind": "issue",
     "title": "Title bar little changes",
-    "state": "open",
+    "state": "closed",
     "author": "MrWorldAr",
     "created": "2026-12-18T20:09:29Z",
-    "updated": "2026-12-18T20:09:29Z",
-    "closed": null,
-    "comments": 0,
+    "updated": "2026-12-19T06:18:52Z",
+    "closed": "2026-12-19T06:18:52Z",
+    "comments": 2,
     "labels": [
      "enhancement"
     ],
