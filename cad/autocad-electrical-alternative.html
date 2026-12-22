@@ -40,7 +40,7 @@
     <div class="hero">
       <div class="wrap">
         <h1>A free AutoCAD Electrical alternative</h1>
-        <p class="lead">Electrical schematics and control panel layouts the AutoCAD way (command line, snaps, grips), with wire numbers and cross-references that look after themselves. Free to use, for Windows and Linux, with its source code public. Opens your DWG and DXF files.</p>
+        <p class="lead">Electrical schematics and control panel layouts the AutoCAD way (command line, snaps, grips), with wire numbers and cross-references that look after themselves. Free to use, for Windows and Linux, with its source code public. Opens and saves DWG and DXF files.</p>
         <div class="actions">
           <a class="btn" data-primary data-repo="keithlyding/KanzonasCAD" data-asset="-setup\.exe$" href="https://github.com/keithlyding/KanzonasCAD/releases/latest">Download for Windows</a>
           <p class="btn-note" data-version-for="keithlyding/KanzonasCAD">Newest version from GitHub releases</p>
@@ -81,7 +81,7 @@
           </div>
           <div class="feature">
             <h3>Your AutoCAD Electrical drawings</h3>
-            <p>Open DWG (AutoCAD R13 to 2018 format) and DXF. Blocks stay blocks, and AutoCAD Electrical's attributes (P_TAG1, DESC1, MFG, CAT) become tags and parts.</p>
+            <p>Open DWG (AutoCAD R13 to 2018 format) and DXF, and save both (DWG in AutoCAD 2000 format). Blocks stay blocks, and AutoCAD Electrical's attributes (P_TAG1, DESC1, MFG, CAT) become tags and parts.</p>
           </div>
         </div>
       </div>
@@ -103,7 +103,7 @@
               <tr><th scope="row">JIC/NFPA symbols</th><td class="us">Yes; IEC 60617 symbols too, as a project option</td><td>Yes (JIC library)</td></tr>
               <tr><th scope="row">Wire numbers that number themselves</th><td class="us">Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Cross-references that update themselves</th><td class="us">Yes (contacts linked to their coil; by zone or ladder rung)</td><td>Yes</td></tr>
-              <tr><th scope="row">AutoCAD files</th><td class="us">DXF in and out (blocks and attributes kept), DWG in</td><td>DWG (its own format)</td></tr>
+              <tr><th scope="row">AutoCAD files</th><td class="us">DXF and DWG in and out (blocks and attributes kept)</td><td>DWG (its own format)</td></tr>
               <tr><th scope="row">Reports</th><td class="us">Bill of materials (contact blocks, auxiliary contacts and a device's add-on parts on lines of their own), wire list, terminal strip list and plan, device wiring list, panel materials, terminal torque specs (N&middot;m and lb-in), cable pull lists (cables marked across plain wires too); on report sheets, or CSV, Excel and PDF</td><td>Yes</td></tr>
               <tr><th scope="row">Runs offline, no account</th><td class="us">Yes</td><td>Autodesk account; online every 30 days</td></tr>
             </tbody>
@@ -126,7 +126,7 @@
         <ul class="facts">
           <li>US practice first: JIC/NFPA symbols, US device tags, drawings in inches on ANSI sheets. IEC 60617 symbols are a project option.</li>
           <li>Device tags and wire numbers come from the page, not yet from the ladder rung (CR603, 603-1): rung numbers are used for cross-references.</li>
-          <li>Reads DWG but saves DXF and PDF, not DWG.</li>
+          <li>Saves DWG in AutoCAD 2000 format, which newer AutoCADs open: colors outside AutoCAD's 255 become the nearest of them, and groups come out ungrouped.</li>
           <li>Not there yet: check-out and check-in of sheets for teams, shared libraries beyond a second library folder, and macOS. They're <a href="https://github.com/keithlyding/KanzonasCAD/blob/main/docs/ROADMAP.md">next on the roadmap</a>.</li>
           <li>A young project (version 0.x): try it on a real job alongside your current tools first, and <a href="https://github.com/keithlyding/KanzonasCAD/issues">tell us</a> what's missing.</li>
         </ul>
