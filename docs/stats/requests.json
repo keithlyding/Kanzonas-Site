@@ -1,7 +1,22 @@
 {
- "taken": "2026-12-22T03:29:26+00:00",
+ "taken": "2026-12-23T02:51:55+00:00",
  "apps": {
   "KanzonasPDF": [
+   {
+    "number": 247,
+    "kind": "issue",
+    "title": "program ICON is missing on the taskbar for both Windows and linux",
+    "state": "open",
+    "author": "cloydcc-dev",
+    "created": "2026-12-22T08:45:34Z",
+    "updated": "2026-12-22T08:45:34Z",
+    "closed": null,
+    "comments": 0,
+    "labels": [
+     "bug"
+    ],
+    "url": "https://github.com/keithlyding/KanzonasPDF/issues/247"
+   },
    {
     "number": 237,
     "kind": "issue",
