@@ -1,7 +1,7 @@
 {
  "apps": {
   "KanzonasCAD": {
-   "open_issues": 0,
+   "open_issues": 1,
    "releases": {
     "v0.10": {
      "files": {
@@ -2015,7 +2015,7 @@
      "files": {
       "KanzonasCAD-v0.39.3-linux.tar.gz": 2,
       "KanzonasCAD-v0.39.3-portable.zip": 3,
-      "KanzonasCAD-v0.39.3-setup.exe": 2,
+      "KanzonasCAD-v0.39.3-setup.exe": 3,
       "KanzonasCAD-v0.39.3-windows.zip": 2,
       "KanzonasCAD-x86_64.AppImage": 1
      },
@@ -2150,9 +2150,9 @@
      "files": {
       "KanzonasCAD-v0.41.3-linux.tar.gz": 0,
       "KanzonasCAD-v0.41.3-portable.zip": 2,
-      "KanzonasCAD-v0.41.3-setup.exe": 1,
+      "KanzonasCAD-v0.41.3-setup.exe": 8,
       "KanzonasCAD-v0.41.3-windows.zip": 0,
-      "KanzonasCAD-x86_64.AppImage": 0
+      "KanzonasCAD-x86_64.AppImage": 1
      },
      "published": "2026-12-23T16:29:27Z"
     },
@@ -2197,7 +2197,7 @@
      "published": "2026-11-04T04:00:00Z"
     }
    },
-   "stars": 6
+   "stars": 7
   },
   "KanzonasPDF": {
    "open_issues": 2,
@@ -2435,7 +2435,7 @@
       "KanzonasPDF-portable.zip": 9,
       "KanzonasPDF-v0.91.3-setup.exe": 5,
       "KanzonasPDF-windows.zip": 2,
-      "KanzonasPDFPortable_0.91.3_English.paf.exe": 36
+      "KanzonasPDFPortable_0.91.3_English.paf.exe": 38
      },
      "published": "2026-10-13T02:12:03Z"
     },
@@ -3615,10 +3615,10 @@
     },
     "v1.23.11": {
      "files": {
-      "KanzonasPDF-portable.zip": 8,
-      "KanzonasPDF-v1.23.11-setup.exe": 15,
-      "KanzonasPDF-windows.zip": 2,
-      "KanzonasPDF-x86_64.AppImage": 12
+      "KanzonasPDF-portable.zip": 14,
+      "KanzonasPDF-v1.23.11-setup.exe": 33,
+      "KanzonasPDF-windows.zip": 5,
+      "KanzonasPDF-x86_64.AppImage": 14
      },
      "published": "2026-12-23T06:17:14Z"
     },
@@ -4017,7 +4017,7 @@
     },
     "v1.5.13": {
      "files": {
-      "KanzonasSVG-v1.5.13-setup.exe": 24,
+      "KanzonasSVG-v1.5.13-setup.exe": 25,
       "KanzonasSVG-windows.zip": 7,
       "KanzonasSVG-x86_64.AppImage": 5
      },
@@ -4091,5 +4091,5 @@
    "stars": 4
   }
  },
- "taken": "2026-12-24T02:54:09+00:00"
+ "taken": "2026-12-25T02:45:08+00:00"
 }
