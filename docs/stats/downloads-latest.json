@@ -2148,11 +2148,11 @@
     },
     "v0.41.3": {
      "files": {
-      "KanzonasCAD-v0.41.3-linux.tar.gz": 0,
-      "KanzonasCAD-v0.41.3-portable.zip": 2,
-      "KanzonasCAD-v0.41.3-setup.exe": 11,
+      "KanzonasCAD-v0.41.3-linux.tar.gz": 2,
+      "KanzonasCAD-v0.41.3-portable.zip": 3,
+      "KanzonasCAD-v0.41.3-setup.exe": 13,
       "KanzonasCAD-v0.41.3-windows.zip": 0,
-      "KanzonasCAD-x86_64.AppImage": 3
+      "KanzonasCAD-x86_64.AppImage": 6
      },
      "published": "2026-12-23T16:29:27Z"
     },
@@ -3615,10 +3615,10 @@
     },
     "v1.23.11": {
      "files": {
-      "KanzonasPDF-portable.zip": 18,
-      "KanzonasPDF-v1.23.11-setup.exe": 53,
+      "KanzonasPDF-portable.zip": 20,
+      "KanzonasPDF-v1.23.11-setup.exe": 59,
       "KanzonasPDF-windows.zip": 5,
-      "KanzonasPDF-x86_64.AppImage": 16
+      "KanzonasPDF-x86_64.AppImage": 18
      },
      "published": "2026-12-23T06:17:14Z"
     },
@@ -4017,7 +4017,7 @@
     },
     "v1.5.13": {
      "files": {
-      "KanzonasSVG-v1.5.13-setup.exe": 25,
+      "KanzonasSVG-v1.5.13-setup.exe": 29,
       "KanzonasSVG-windows.zip": 7,
       "KanzonasSVG-x86_64.AppImage": 6
      },
@@ -4091,5 +4091,5 @@
    "stars": 4
   }
  },
- "taken": "2026-12-27T01:52:51+00:00"
+ "taken": "2026-12-28T02:20:48+00:00"
 }
