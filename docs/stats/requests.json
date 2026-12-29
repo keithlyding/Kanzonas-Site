@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-28T02:20:48+00:00",
+ "taken": "2026-12-29T04:23:55+00:00",
  "apps": {
   "KanzonasPDF": [
    {
@@ -136,21 +136,6 @@
      "enhancement"
     ],
     "url": "https://github.com/keithlyding/KanzonasPDF/issues/175"
-   },
-   {
-    "number": 150,
-    "kind": "issue",
-    "title": "Dropdown for open file tabs",
-    "state": "closed",
-    "author": "cloydcc-dev",
-    "created": "2026-12-02T10:50:45Z",
-    "updated": "2026-12-02T20:23:48Z",
-    "closed": "2026-12-02T20:23:48Z",
-    "comments": 2,
-    "labels": [
-     "enhancement"
-    ],
-    "url": "https://github.com/keithlyding/KanzonasPDF/issues/150"
    }
   ],
   "KanzonasCAD": [],
