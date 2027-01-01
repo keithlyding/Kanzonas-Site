@@ -1,17 +1,17 @@
 {
- "taken": "2026-12-31T03:00:06+00:00",
+ "taken": "2027-01-01T03:10:25+00:00",
  "apps": {
   "KanzonasPDF": [
    {
     "number": 253,
     "kind": "issue",
     "title": "Print Scaling",
-    "state": "open",
+    "state": "closed",
     "author": "Stab-Rabbit-coding",
     "created": "2026-12-30T14:59:12Z",
-    "updated": "2026-12-30T15:00:30Z",
-    "closed": null,
-    "comments": 0,
+    "updated": "2026-12-31T21:02:41Z",
+    "closed": "2026-12-31T20:59:25Z",
+    "comments": 1,
     "labels": [
      "bug"
     ],
@@ -24,9 +24,9 @@
     "state": "open",
     "author": "cloydcc-dev",
     "created": "2026-12-22T08:45:34Z",
-    "updated": "2026-12-23T08:23:36Z",
+    "updated": "2026-12-31T21:02:42Z",
     "closed": null,
-    "comments": 3,
+    "comments": 4,
     "labels": [
      "bug"
     ],
