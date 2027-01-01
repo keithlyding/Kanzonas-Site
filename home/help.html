@@ -35,7 +35,7 @@
   <main class="doc">
     <div class="wrap">
       <h1>Help</h1>
-      <p class="lead">To install KanzonasPDF, KanzonasCAD or KanzonasSVG, download the newest version from the app's own page: a setup for Windows, an AppImage for Linux or, for KanzonasPDF, a disk image for Macs with Apple silicon. If Windows or macOS shows a warning the first time, this page explains what to check and what to click. Each app tells you when a new version is out, and updating keeps your settings and your work.</p>
+      <p class="lead">To install KanzonasPDF, KanzonasCAD or KanzonasSVG, download the newest version from the app's own page: a setup for Windows, an AppImage for Linux (KanzonasPDF has a .deb package too) or, for KanzonasPDF, a disk image for Macs with Apple silicon. If Windows or macOS shows a warning the first time, this page explains what to check and what to click. Each app tells you when a new version is out, and updating keeps your settings and your work.</p>
       <nav class="toc" aria-label="On this page">
         <a href="#which">Which download?</a>
         <a href="#windows">The Windows warning</a>
@@ -59,6 +59,7 @@
             <tr><th scope="row">Windows without installing (zip)</th><td>KanzonasSVG on a PC where you'd rather not install</td><td>Unzip anywhere and run <code>KanzonasSVG.exe</code>. It keeps its settings on the PC, as the installed one does.</td></tr>
             <tr><th scope="row">macOS (Apple silicon)</th><td>KanzonasPDF on a Mac with an M1 or newer chip, macOS 14.4 or newer</td><td>A disk image: open it and drag the app to Applications. No version for Intel Macs yet.</td></tr>
             <tr><th scope="row">Linux (AppImage)</th><td>Linux on a 64-bit PC (Ubuntu 22.04, Debian 12, Fedora 36 or newer)</td><td>A single file: make it executable and run it. No installation needed.</td></tr>
+            <tr><th scope="row">Linux (.deb)</th><td>KanzonasPDF on Debian 12, Ubuntu 22.04, Linux Mint 21 or newer, and systems built on them (64-bit PC)</td><td>A package that installs KanzonasPDF and adds it to the applications menu. Needs your administrator password.</td></tr>
           </tbody>
         </table>
       </div>
@@ -74,19 +75,27 @@
       <h2 id="mac">Mac: "Open Anyway" the first time</h2>
       <p>KanzonasPDF isn't signed by Apple yet, so the first time you open a new version macOS stops it with a message that Apple could not verify it. Click <strong>Done</strong> (not Move to Trash), then open <strong>System Settings</strong> &gt; <strong>Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, click <strong>Open Anyway</strong> next to "KanzonasPDF was blocked", and confirm with your password or Touch ID. After that it opens like any other app. macOS asks again for each new version.</p>
 
-      <h2 id="linux">Linux: running the AppImage</h2>
+      <h2 id="linux">Linux</h2>
+      <h3>The AppImage (all three apps)</h3>
       <ol>
         <li>Put the AppImage where you keep programs, for example a folder <code>~/Applications</code>.</li>
         <li>Make it executable: right-click it &gt; Properties &gt; Permissions &gt; <strong>Allow executing file as program</strong>, or run <code>chmod +x</code> on it in a terminal.</li>
         <li>Double-click it.</li>
       </ol>
       <p><strong>If it doesn't start</strong> and says it can't mount itself (a FUSE error): install FUSE 3 (<code>sudo apt install fuse3</code> on Debian and Ubuntu, <code>sudo dnf install fuse3</code> on Fedora), or start it with <code>--appimage-extract-and-run</code> after its name. It doesn't need <code>libfuse2</code>.</p>
+      <h3>The .deb package (KanzonasPDF)</h3>
+      <ol>
+        <li>Open a terminal in the folder you downloaded it to.</li>
+        <li>Run <code>sudo apt install ./kanzonaspdf_*_amd64.deb</code>. It also installs the system libraries KanzonasPDF needs.</li>
+        <li>Start KanzonasPDF from the applications menu.</li>
+      </ol>
+      <p><strong>Moving from the AppImage to the .deb:</strong> first untick "Add KanzonasPDF to the applications menu" in the AppImage's File &gt; Preferences &gt; General, or the menu shows KanzonasPDF twice.</p>
 
       <h2 id="updates">Updates</h2>
       <p>All three apps tell you when a new version is out, and you can check any time with <strong>Help &gt; Check for updates...</strong>. Your settings and work are kept when you update. (KanzonasSVG 1.0.x can't update itself: install 1.1 or newer by hand once.)</p>
       <ul>
         <li><strong>KanzonasPDF on Windows:</strong> <strong>Update now</strong> downloads the new version, checks it and installs it (installed and portable copies alike), then starts it again. The plain Windows zip is updated by unzipping the new one over the same folder.</li>
-        <li><strong>KanzonasPDF on Linux:</strong> <strong>Update now</strong> downloads the new AppImage, checks it, and puts it in place of the old one.</li>
+        <li><strong>KanzonasPDF on Linux:</strong> <strong>Update now</strong> downloads the new AppImage, checks it, and puts it in place of the old one. With the .deb package, it downloads the new package, checks it, and installs it after asking for your password.</li>
         <li><strong>KanzonasPDF on a Mac:</strong> download the new disk image, drag KanzonasPDF to Applications and choose <strong>Replace</strong>.</li>
         <li><strong>KanzonasCAD:</strong> <strong>Update now</strong> downloads the new version, checks it and installs it over your copy (installer, portable zip and AppImage alike).</li>
         <li><strong>KanzonasSVG:</strong> <strong>Update now</strong> (in the status bar) downloads the new version, checks it and installs it over your copy (installer, zip and AppImage alike), then starts KanzonasSVG again.</li>
@@ -98,7 +107,8 @@
         <li><strong>Portable zip:</strong> delete its folder. Nothing else was put on the PC.</li>
         <li><strong>KanzonasSVG's zip:</strong> delete its folder. Its few settings stay in the registry (see <a href="#settings">Where your settings are</a>).</li>
         <li><strong>Mac:</strong> drag KanzonasPDF from Applications to the Trash.</li>
-        <li><strong>Linux:</strong> delete the AppImage. (KanzonasPDF: if you added it to the applications menu, untick that in File &gt; Preferences &gt; General first.)</li>
+        <li><strong>KanzonasPDF's .deb package:</strong> run <code>sudo apt remove kanzonaspdf</code>.</li>
+        <li><strong>Linux (AppImage):</strong> delete the AppImage. (KanzonasPDF: if you added it to the applications menu, untick that in File &gt; Preferences &gt; General first.)</li>
       </ul>
 
       <h2 id="settings">Where your settings are</h2>
