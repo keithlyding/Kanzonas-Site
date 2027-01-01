@@ -501,11 +501,12 @@ footer .privacy { flex-basis: 100%; font-size: 13px; }
 .hatted::before {
   content: "";
   position: absolute;
-  left: 16.2%;
-  top: -11%;
-  width: 10.5%;
-  aspect-ratio: 5 / 6;
+  left: 14.1%;
+  top: -18.7%;
+  width: 14.7%;
+  aspect-ratio: 140 / 152;
+  transform-origin: 50% 60.5%;
   background: url(party-hat.svg) center / contain no-repeat;
   transform: rotate(8deg);
 }
-.hatted.app::before { left: 13.15%; top: -8.5%; width: 8.2%; }
+.hatted.app::before { left: 11.5%; top: -16.1%; width: 11.48%; }
