@@ -486,8 +486,8 @@ footer .privacy { flex-basis: 100%; font-size: 13px; }
   content: "Happy New Year!";
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--sun);
-  color: #16190f;
+  background: #14225f;
+  color: #ffd34d;
   font-size: 13px;
   white-space: nowrap;
 }
