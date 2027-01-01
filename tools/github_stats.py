@@ -37,6 +37,8 @@ def kind(name):
         return "Windows zip"
     if n.endswith(".appimage"):
         return "Linux AppImage"
+    if n.endswith(".deb"):
+        return "Linux .deb"
     if n.endswith(".tar.gz"):
         return "Linux tar.gz"
     if n.endswith(".dmg"):
