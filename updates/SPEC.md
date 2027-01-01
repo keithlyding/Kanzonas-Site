@@ -1,6 +1,6 @@
 # How Kanzonas apps update (the shared standard)
 
-Version 2.0 (10 Dec 2026). This repository owns it, as it owns the logos and the help template
+Version 2.1 (1 Jan 2027). This repository owns it, as it owns the logos and the help template
 (the owner, 10 Dec 2026). It covers KanzonasPDF, KanzonasCAD and KanzonasSVG, and any later
 Kanzonas app. The apps did all of this before it was written down, except "When it checks" and
 "When a check can't reach GitHub", which are new.
@@ -92,6 +92,7 @@ By how the app was installed:
 | Windows zip or portable zip | Downloads the zip, unpacks it beside the program, and once the app has closed a small script copies the new files over the old ones and starts it again. The program's path never changes (file associations keep working); a portable copy's data folder is never touched |
 | PortableApps.com package | Only tells: the PortableApps.com Platform updates it |
 | Linux AppImage | Downloads the release's AppImage next to the running one, checks it, and once the app has closed puts it in the old one's place in one step (a rename on the same disk) and starts it |
+| Linux .deb package (KanzonasPDF) | Downloads the release's .deb into a new private folder, checks it, closes the app (saving first) and has apt-get install it, the computer asking for the password; then starts the app again. Without pkexec or apt-get there's no Update now: the box only tells, and its Download button opens the release page |
 | macOS (KanzonasPDF) | As KanzonasPDF's `macos.py` and `updates.py` do it, from the release's .dmg |
 | Other (run from source, KanzonasCAD's Linux folder) | Tells, and opens the release page (KanzonasCAD from source: `git pull` and `pip install`) |
 
@@ -114,3 +115,4 @@ Its release file names, its notes marks, its settings keys, its installer's AppI
   and at 8 AM; no retries; a check that can't reach GitHub always tells the user. Replaces
   "24 hours after the last check" (looked at hourly in KanzonasPDF and KanzonasSVG, every
   6 hours in KanzonasCAD), under which a failed automatic check said nothing.
+- 2.1 (1 Jan 2027, approved by the owner): Update now for KanzonasPDF's .deb package.
