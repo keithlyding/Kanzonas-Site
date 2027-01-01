@@ -479,8 +479,8 @@ footer .privacy { flex-basis: 100%; font-size: 13px; }
 /* "Actively maintained" under the apps on kanzonas.com */
 .maintained { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted, inherit); }
 
-/* New Year: a party hat and 2027 glasses on the big logos and a greeting in the header. To take it down, delete
-   from here to the end of the file (in all four folders), newyear.svg, and the .hatted span
+/* New Year: a 2027 party hat on the big logos and a greeting in the header. To take it down, delete
+   from here to the end of the file (in all four folders), newyear-hat.svg, and the .hatted span
    in each index.html. The logo files themselves aren't changed. */
 .brand::after {
   content: "Happy New Year!";
@@ -502,9 +502,9 @@ footer .privacy { flex-basis: 100%; font-size: 13px; }
   content: "";
   position: absolute;
   left: 6.684%;
-  top: -10.77%;
+  top: -20%;
   width: 28.07%;
   aspect-ratio: 1;
-  background: url(newyear.svg) center / contain no-repeat;
+  background: url(newyear-hat.svg) center / contain no-repeat;
 }
 .hatted.app::before { left: 5.342%; width: 22.436%; }
